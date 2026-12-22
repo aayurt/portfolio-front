@@ -10,7 +10,7 @@ Live: https://aayurtshrestha.com.np
 ```sh
 pnpm install
 cp .env.example .env
-pnpm dev            # http://localhost:3000
+pnpm dev            # http://localhost:3002 (Next-assigned; admin uses 3000)
 ```
 
 Env: `NEXT_PUBLIC_API` (Payload base, default `http://localhost:3000/admin`),
@@ -28,6 +28,9 @@ pnpm build          # next build (standalone) — must pass
 ## Deploy
 
 See [DEPLOY.md](./DEPLOY.md): `sh scripts/deploy-standalone.sh PersonalVPS`.
+
+VPS-level operations (PM2, nginx, TLS, DNS, backups, recovery) are shared with
+the admin app — see `portfolio-admin/docs/VPS.md` in the sibling repo.
 
 ## Agent governance
 

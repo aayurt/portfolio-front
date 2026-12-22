@@ -6,6 +6,11 @@ HOST=""                                     # ssh alias; chosen below or passed 
 REMOTE_DIR="/var/www/portfolio"             # deploy root on the server
 LOCAL_DIR="$(dirname "$0")/.."
 PROD_API="https://aayurtshrestha.com.np/admin"
+# Authoritative prod values, baked into the bundle at build time. Override by
+# exporting NEXT_PUBLIC_SLUG / NEXT_PUBLIC_DOMAIN_LIST if a deploy intentionally
+# differs. Keep in sync with .github/workflows/deploy.yml.
+PROD_SLUG="${NEXT_PUBLIC_SLUG:-aayurtshrestha}"
+PROD_DOMAIN_LIST="${NEXT_PUBLIC_DOMAIN_LIST:-[{\"domain\": \"rujamaharjan.com.np\", \"slug\": \"ruja\"}, {\"domain\": \"aayushshrestha.com\", \"slug\": \"aayush\"}]}"
 # Extra native packages to bootstrap for linux-x64, space separated, e.g.
 #   NATIVE_DEPS="bcrypt@5.1.1 canvas@2.11.2" ./scripts/deploy-standalone.sh
 NATIVE_DEPS="${NATIVE_DEPS:-}"
@@ -42,7 +47,7 @@ fi
 cd "$LOCAL_DIR"
 
 echo "=== 1/7 Building Next.js standalone (production env) ==="
-NEXT_PUBLIC_API="$PROD_API" NODE_OPTIONS=--no-deprecation npx next build
+NEXT_PUBLIC_API="$PROD_API" NEXT_PUBLIC_SLUG="$PROD_SLUG" NEXT_PUBLIC_DOMAIN_LIST="$PROD_DOMAIN_LIST" NODE_OPTIONS=--no-deprecation npx next build
 
 STANDALONE=".next/standalone"
 
@@ -156,8 +161,8 @@ if [ -z "$PAGE_ACCESS_PASSWORD" ]; then
 fi
 {
   echo "NEXT_PUBLIC_API=$PROD_API"
-  echo "NEXT_PUBLIC_SLUG=aayurt"
-  echo "NEXT_PUBLIC_DOMAIN_LIST='[{\"domain\": \"rujamaharjan.com.np\", \"slug\": \"ruja\"}, {\"domain\": \"aayushshrestha.com\", \"slug\": \"aayush\"}]'"
+  echo "NEXT_PUBLIC_SLUG=$PROD_SLUG"
+  echo "NEXT_PUBLIC_DOMAIN_LIST='$PROD_DOMAIN_LIST'"
   echo "VISITS_DIR=/var/www/portfolio/data"
   if [ -n "$ANALYTICS_TOKEN" ]; then
     echo "ANALYTICS_TOKEN=$ANALYTICS_TOKEN"

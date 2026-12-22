@@ -43,10 +43,16 @@ What it does:
 ## Environment
 
 * Build-time (baked into the bundle): `NEXT_PUBLIC_API`,
-  `NEXT_PUBLIC_SLUG`, `NEXT_PUBLIC_DOMAIN_LIST` — set via `PROD_API` and the
-  `.env` block inside `scripts/deploy-standalone.sh`.
+  `NEXT_PUBLIC_SLUG`, `NEXT_PUBLIC_DOMAIN_LIST`. CI supplies them from GitHub
+  secrets; the local fallback sets them from `PROD_API`, `PROD_SLUG` and
+  `PROD_DOMAIN_LIST` at the top of `scripts/deploy-standalone.sh` — not from
+  local `.env`. Both default the slug to `aayurtshrestha` (the live tenant) if
+  unset. An empty `NEXT_PUBLIC_SLUG` secret used to fall back to the obsolete
+  `aayurt` slug, which would make the apex domain 404 — verify the secret
+  before the next CI deploy.
 * Runtime (server `/var/www/portfolio/.env`, loaded via `--env-file`):
-  `VISITS_DIR`, `ANALYTICS_TOKEN`, `PAGE_ACCESS_PASSWORD`.
+  `VISITS_DIR`, `ANALYTICS_TOKEN`, `PAGE_ACCESS_PASSWORD`; the `NEXT_PUBLIC_*`
+  keys there mirror the build values but the app uses the baked values.
   Never commit secrets — `.env`, `.env.prod`, `.env.production` are gitignored.
 
 ## Verify

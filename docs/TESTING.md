@@ -16,10 +16,10 @@ Testing policy enforced (advisory) through `mcp-rules.json`.
 ```bash
 pnpm lint          # next lint — must pass
 pnpm build         # next build (standalone) — must pass
-# manual smoke:
-pnpm start &
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/
-curl -s "http://localhost:3000/api/search?q=test" | head -c 500
+# manual smoke (admin owns 3000; run the front on 3002):
+pnpm start -p 3002 &
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3002/
+curl -s "http://localhost:3002/api/search?q=test" | head -c 500
 ```
 
 ## Coverage

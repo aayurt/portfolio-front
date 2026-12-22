@@ -6,7 +6,7 @@ repo. Read this file first, alongside `docs/ARCHITECTURE.md`.
 ## Setup commands (Jules + local)
 
 - Install deps: `pnpm install` (Node >= 20, pnpm 10; Jules VM has Node preinstalled — see `scripts/setup-jules.sh`)
-- Dev server: `pnpm dev` (http://localhost:3000)
+- Dev server: `pnpm dev` (http://localhost:3002; admin uses 3000)
 - Format: `pnpm biome-write`
 - Lint: `pnpm lint` — must pass
 - Build: `pnpm build` — must pass (standalone output)
