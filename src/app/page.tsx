@@ -1,15 +1,13 @@
-import { Mailchimp, ProductBento, RecruiterDossier, ResearchFeed, SolutionsRails } from "@/components";
-import { AfnoPipeline } from "@/components/pipeline/AfnoPipeline";
-import { AstroPipeline } from "@/components/pipeline/AstroPipeline";
-import { HermesPipeline } from "@/components/pipeline/HermesPipeline";
-import { NepsePipeline } from "@/components/pipeline/NepsePipeline";
-import { EightEightFortyEightPipeline } from "@/components/pipeline/EightEightFortyEightPipeline";
-import { SyasyahPipeline } from "@/components/pipeline/SyasyahPipeline";
+import {
+  Mailchimp,
+  ProductBento,
+  RecruiterDossier,
+  ResearchFeed,
+  SolutionsRails,
+} from "@/components";
 import PatienceImage from "@/components/patienceImage";
-import { ProductCarousel } from "@/components/work/ProductCarousel";
-import type { ProductCardData } from "@/components/work/ProductSlide";
 import { baseURL, home, person, research, routes } from "@/resources";
-import { getImageUrl, getPosts, getProjects, getSolutions, getTenantBySlug } from "@/utils/payload";
+import { getImageUrl, getPosts, getTenantBySlug } from "@/utils/payload";
 import {
   Avatar,
   Button,
@@ -19,7 +17,6 @@ import {
   RevealFx,
   Row,
   Schema,
-  SmartLink,
   Tag,
   Text,
 } from "@once-ui-system/core";
@@ -28,7 +25,7 @@ export async function generateMetadata() {
   const data = await getTenantBySlug();
 
   return Meta.generate({
-    title: data?.name || home.title,
+    title: data?.name ? `${data.name} — Software Engineer & Applied AI` : home.title,
     description: data?.intro?.introDescription || home.description,
     baseURL: baseURL,
     path: "/",
@@ -37,75 +34,16 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const [data, projects, solutions, posts] = await Promise.all([
+  const [data, posts] = await Promise.all([
     getTenantBySlug(),
-    getProjects(),
-    getSolutions(),
     getPosts().then((p) =>
       p.sort(
-        (a, b) =>
-          new Date(b.publishedAt || "").getTime() -
-          new Date(a.publishedAt || "").getTime()
-      )
+        (a, b) => new Date(b.publishedAt || "").getTime() - new Date(a.publishedAt || "").getTime(),
+      ),
     ),
   ]);
 
-  // Priority order for products: Hermes, Afno Events, Syasyah Samaj, Astro Guru, Nepse Pro
-  const prioritySlugs = ["hermes", "afno-events", "syasyah-samaj", "astro-guru", "nepse-analyser"];
-
-  const sortedProjects = [...projects].sort((a, b) => {
-    const idxA = prioritySlugs.indexOf(a.slug || "");
-    const idxB = prioritySlugs.indexOf(b.slug || "");
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-    if (idxA !== -1) return -1;
-    if (idxB !== -1) return 1;
-    return 0;
-  });
-
-  const projectCards: ProductCardData[] = sortedProjects.map((project) => {
-    let pipeline: React.ReactNode | undefined = undefined;
-    if (project.slug === "hermes") {
-      pipeline = <HermesPipeline />;
-    } else if (project.slug === "afno-events" || project.slug === "afno") {
-      pipeline = <AfnoPipeline />;
-    } else if (project.slug === "syasyah-samaj") {
-      pipeline = <SyasyahPipeline />;
-    } else if (project.slug === "astro-guru") {
-      pipeline = <AstroPipeline />;
-    } else if (project.slug === "8848-ui") {
-      pipeline = <EightEightFortyEightPipeline />;
-    } else if (project.slug === "nepse-analyser") {
-      pipeline = <NepsePipeline />;
-    }
-
-    return {
-      title: project.title,
-      image: project.images?.[0] ? getImageUrl(project.images[0]) : undefined,
-      pipeline,
-      subtitle: project.role || project.client || undefined,
-      shortDescription: project.description || undefined,
-      metrics: project.metrics || undefined,
-      features: project.features || undefined,
-      benefits: project.benefits || undefined,
-      techStack: project.techStack || undefined,
-      links: project.links || undefined,
-      href: project.slug ? `/work/${project.slug}` : undefined,
-    };
-  });
-
   const cvUrl = data?.cv ? getImageUrl(data.cv) : person.resume;
-
-  const solutionCards: ProductCardData[] = solutions.map((solution) => ({
-    title: solution.title,
-    subtitle: solution.subtitle || undefined,
-    shortDescription: solution.shortDescription || undefined,
-    description: solution.description || undefined,
-    metrics: solution.metrics || undefined,
-    features: solution.features || undefined,
-    benefits: solution.benefits || undefined,
-    techStack: solution.techStack || undefined,
-    links: solution.links || undefined,
-  }));
 
   return (
     <Column maxWidth="l" gap="xl" paddingY="12" horizontal="center">
@@ -115,15 +53,11 @@ export default async function Home() {
         path={"/"}
         title={data?.name || home.title}
         description={data?.intro?.introDescription || home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(
-          data?.name || home.title
-        )}`}
+        image={getImageUrl(data?.avatar) || `${baseURL}${home.image}`}
         author={{
           name: data?.name || "User",
           url: `${baseURL}/about`,
-          image:
-            getImageUrl(data?.avatar) ||
-            `${process.env.NEXT_PUBLIC_BASE_URL}${data?.avatar}`,
+          image: getImageUrl(data?.avatar) || `${baseURL}${person.avatar}`,
         }}
       />
 
@@ -149,25 +83,14 @@ export default async function Home() {
               marginBottom: "8px",
             }}
           >
-            Senior Systems & Full-Stack Engineer
+            Software Engineer · Applied AI &amp; Systems
           </Tag>
-          <RevealFx
-            translateY="4"
-            fillWidth
-            horizontal="center"
-            paddingBottom="12"
-          >
+          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="12">
             <Heading wrap="balance" variant="display-strong-l" align="center">
               {data?.intro?.intro || "I build things that matter"}
             </Heading>
           </RevealFx>
-          <RevealFx
-            translateY="8"
-            delay={0.2}
-            fillWidth
-            horizontal="center"
-            paddingBottom="24"
-          >
+          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="24">
             <Text
               wrap="balance"
               onBackground="neutral-weak"
@@ -175,15 +98,10 @@ export default async function Home() {
               align="center"
             >
               {data?.intro?.introDescription ||
-                "Full-Stack Engineer & Systems Builder specializing in autonomous agent infrastructure, offline-first platforms, and high-performance applications."}
+                "Software engineer building reliable AI systems, production platforms, and independent research notes."}
             </Text>
           </RevealFx>
-          <RevealFx
-            paddingTop="12"
-            delay={0.4}
-            horizontal="center"
-            paddingLeft="12"
-          >
+          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
             <Row gap="12" wrap horizontal="center">
               <Button
                 id="about"
@@ -200,9 +118,19 @@ export default async function Home() {
                     style={{ marginLeft: "-0.75rem" }}
                     src={getImageUrl(data?.avatar)}
                     size="m"
+                    aria-hidden="true"
                   />
                   About Me - {data?.name}
                 </Row>
+              </Button>
+              <Button
+                href="/academic"
+                variant="secondary"
+                size="m"
+                weight="default"
+                prefixIcon="document"
+              >
+                Academic CV
               </Button>
               {cvUrl && (
                 <Button
@@ -214,7 +142,7 @@ export default async function Home() {
                   target="_blank"
                 >
                   <Row gap="8" vertical="center" paddingRight="4">
-                    Download CV
+                    Download CV (PDF)
                   </Row>
                 </Button>
               )}
@@ -226,8 +154,7 @@ export default async function Home() {
           <RecruiterDossier
             email={data?.contactInfo?.email || data?.email || person.email}
             githubUrl={
-              (data?.socialMedia as Record<string, string>)?.github ||
-              "https://github.com/aayurt"
+              (data?.socialMedia as Record<string, string>)?.github || "https://github.com/aayurt"
             }
             linkedinUrl={
               (data?.socialMedia as Record<string, string>)?.linkedin ||
@@ -241,15 +168,11 @@ export default async function Home() {
       <Column fillWidth gap="l">
         <Column fillWidth gap="s">
           <Heading variant="heading-strong-xl" align="center">
-            Featured Systems & Products
+            Selected Systems & Products
           </Heading>
-          <Text
-            variant="body-default-m"
-            onBackground="neutral-weak"
-            align="center"
-            wrap="balance"
-          >
-            Autonomous multi-agent execution engines, offline-first civic systems, and high-throughput platforms.
+          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
+            Agent tooling, event ticketing, offline-first community accounting, market data, and an
+            open-source design system.
           </Text>
         </Column>
         <ProductBento />
@@ -259,21 +182,17 @@ export default async function Home() {
       <Column fillWidth gap="l">
         <Column fillWidth gap="s">
           <Heading variant="heading-strong-xl" align="center">
-            Engineering Solutions & Patterns
+            Engineering Approach
           </Heading>
-          <Text
-            variant="body-default-m"
-            onBackground="neutral-weak"
-            align="center"
-            wrap="balance"
-          >
-            From architectural bottlenecks to hardened production topologies — patterns applied across my systems.
+          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
+            Reusable patterns: multi-tenant platforms, LLM and data pipelines, and offline-first
+            synchronization.
           </Text>
         </Column>
-        <SolutionsRails solutions={solutions} />
+        <SolutionsRails />
       </Column>
 
-      {/* Research & Publications Section (PhD & Academic Careers) */}
+      {/* Research direction */}
       {research.display && (
         <Column fillWidth gap="xl">
           <Column fillWidth gap="s">
@@ -301,63 +220,24 @@ export default async function Home() {
                 ))}
               </Row>
             )}
-            {research.publications.length > 0 && (
-              <Column fillWidth maxWidth="m" gap="m">
-                {research.publications.map((pub) => (
-                  <Column
-                    key={`${pub.title}-${pub.year}`}
-                    gap="2"
-                    horizontal="center"
-                  >
-                    <Heading as="h3" variant="heading-strong-m" align="center">
-                      {pub.title}
-                    </Heading>
-                    <Text
-                      variant="body-default-xs"
-                      onBackground="neutral-weak"
-                      align="center"
-                    >
-                      {pub.venue} · {pub.year}
-                    </Text>
-                    {pub.link && (
-                      <SmartLink
-                        href={pub.link}
-                        target="_blank"
-                        suffixIcon="arrowUpRightFromSquare"
-                        style={{ width: "fit-content", margin: "0" }}
-                      >
-                        <Text variant="label-strong-m">Read paper</Text>
-                      </SmartLink>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            )}
-            {research.writing.length > 0 && (
-              <Column fillWidth gap="8">
-                {research.writing.map((writing) => (
-                  <Row key={writing.link} horizontal="center">
-                    <SmartLink
-                      href={writing.link}
-                      suffixIcon="arrowRight"
-                      style={{ width: "fit-content", margin: "0" }}
-                    >
-                      <Text variant="label-strong-m">{writing.title}</Text>
-                    </SmartLink>
-                  </Row>
-                ))}
-              </Column>
-            )}
+            <Row gap="12" wrap horizontal="center" paddingTop="s">
+              <Button href="/academic" variant="secondary" prefixIcon="document">
+                Academic CV
+              </Button>
+              <Button href="/research" variant="secondary">
+                Research notes &amp; agenda
+              </Button>
+            </Row>
           </Column>
         </Column>
       )}
 
-      {/* Blog & Publications Section — Scholarly Research Feed */}
+      {/* Notes and writing */}
       {routes["/blog"] && posts.length > 0 && (
         <Column fillWidth gap="l">
           <Column fillWidth gap="s">
             <Heading variant="heading-strong-xl" align="center">
-              Publications & Engineering Dispatches
+              Research Notes &amp; Writing
             </Heading>
             <Text
               variant="body-default-m"
@@ -365,7 +245,9 @@ export default async function Home() {
               align="center"
               wrap="balance"
             >
-              Research papers, architectural retrospectives, and technical guides.
+              Engineering write-ups and exploratory research notes on reliable agentic systems,
+              software verification, and engineering practice. Research notes are self-published and
+              have not been peer reviewed.
             </Text>
           </Column>
           <ResearchFeed posts={posts} tenant={data} />

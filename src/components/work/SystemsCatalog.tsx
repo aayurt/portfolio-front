@@ -11,16 +11,11 @@ import { SyasyahPipeline } from "@/components/pipeline/SyasyahPipeline";
 import { NepsePipeline } from "@/components/pipeline/NepsePipeline";
 import { AstroPipeline } from "@/components/pipeline/AstroPipeline";
 import { EightEightFortyEightPipeline } from "@/components/pipeline/EightEightFortyEightPipeline";
-import type { Project } from "../../../payload-types";
-
-interface SystemsCatalogProps {
-  projects: Project[];
-}
 
 interface SystemItem {
   id: string;
   slug: string;
-  category: "ai" | "saas" | "fintech" | "astronomy" | "developer-tooling";
+  category: "ai" | "platforms" | "fintech" | "astrology" | "developer-tooling";
   badge: string;
   title: string;
   role: string;
@@ -32,42 +27,42 @@ interface SystemItem {
   visual: React.ReactNode;
 }
 
-export function SystemsCatalog({ projects }: SystemsCatalogProps) {
+export function SystemsCatalog() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
-  // Map database projects and augment with high-signal systems telemetry
+  // Curated systems with deliberately modest, verifiable descriptions.
   const systems: SystemItem[] = [
     {
       id: "hermes",
       slug: "hermes",
       category: "ai",
-      badge: "AGENT HARNESS",
-      title: "Hermes Agent Engine",
-      role: "Lead Systems Architect & AI Engineer",
+      badge: "AGENT TOOLING",
+      title: "Hermes",
+      role: "Creator & Lead Engineer",
       description:
-        "Production harness orchestrating DAG task decomposition, sandboxed Docker container execution, and deterministic AST verification gates for autonomous AI agents.",
+        "Experimental multi-agent workbench exploring DAG-based task planning, Docker-isolated workers, MCP tooling, and test/lint feedback loops.",
       metrics: [
-        { value: "10K+", label: "Tasks Ran" },
-        { value: "< 50ms", label: "Agent Dispatch" },
-        { value: "99.9%", label: "AST Pass Rate" },
+        { value: "DAG", label: "Task planning" },
+        { value: "Docker", label: "Isolated workers" },
+        { value: "MCP", label: "Tool integration" },
       ],
-      stack: ["TypeScript", "Docker", "MCP Protocol", "Next.js 15"],
+      stack: ["TypeScript", "Docker", "MCP", "Next.js", "Node.js"],
       caseStudyUrl: "/work/hermes",
       visual: <HermesPipeline />,
     },
     {
       id: "afno-events",
       slug: "afno-events",
-      category: "saas",
-      badge: "LIVE EVENT SAAS",
+      category: "platforms",
+      badge: "EVENT TICKETING",
       title: "Afno Events",
-      role: "Full-Stack Lead · UK & Nepal Operations",
+      role: "Software Engineer",
       description:
-        "Comprehensive event ticketing and gate management platform connecting the UK Nepalese diaspora. Features sub-second offline gate scanning and multi-currency Stripe Terminal routing.",
+        "Event ticketing platform for Nepalese diaspora events in Britain, with a Next.js storefront, Flutter app, Stripe checkout, QR tickets, and a live door scanner.",
       metrics: [
-        { value: "< 0.8s", label: "Gate Scan" },
-        { value: "100%", label: "Offline SQLite" },
-        { value: "Zero", label: "Dup Passes" },
+        { value: "Web + Mobile", label: "Next.js + Flutter" },
+        { value: "Stripe", label: "Checkout" },
+        { value: "Live", label: "Door validation" },
       ],
       stack: ["Next.js 15", "Flutter 3", "PostgreSQL", "Stripe"],
       liveUrl: "https://afnoevents.co.uk",
@@ -77,18 +72,18 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
     {
       id: "syasyah-samaj",
       slug: "syasyah-samaj",
-      category: "saas",
-      badge: "OFFLINE SPA",
+      category: "platforms",
+      badge: "COMMUNITY FINANCE",
       title: "Syasyah Samaj (स्यस्यः समाज)",
-      role: "Lead Engineer · Newar Community Lalitpur",
+      role: "Software Engineer",
       description:
-        "Civic community accounting platform serving 10 territorial Ilakas in Lalitpur. Engineered with an IndexedDB cache-first store for sub-millisecond offline lookups and automated cloud sync.",
+        "Multi-tenant billing and accounting for Syasyah Samaj's Ilaka books, with an offline-first React SPA, a Tauri desktop client, and a public community portal.",
       metrics: [
-        { value: "0ms", label: "Offline Read" },
-        { value: "3 Langs", label: "EN / NE / NEW" },
-        { value: "10", label: "Territorial Ilakas" },
+        { value: "10", label: "Ilaka books" },
+        { value: "3", label: "Languages" },
+        { value: "IndexedDB", label: "Offline store" },
       ],
-      stack: ["React 19", "IndexedDB", "Payload CMS 3", "Tailwind CSS"],
+      stack: ["React 19", "IndexedDB", "Payload CMS 3", "Tauri"],
       liveUrl: "https://syasyahsamaj.com",
       caseStudyUrl: "/work/syasyah-samaj",
       visual: <SyasyahPipeline />,
@@ -97,17 +92,17 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
       id: "nepse-analyser",
       slug: "nepse-analyser",
       category: "fintech",
-      badge: "QUANT FINANCE",
+      badge: "MARKET DATA",
       title: "Nepse Pro",
-      role: "Systems Engineer · TimescaleDB ETL",
+      role: "Software Engineer",
       description:
-        "Financial market terminal ingesting live trading floor data into TimescaleDB with automated algorithmic pattern recognition, candlestick breakout detection, and automated trading alerts.",
+        "NEPSE market-data platform with live prices, charts, technical indicators, broker-flow views, and Gemini-assisted signals. Educational project; not investment advice.",
       metrics: [
-        { value: "< 150ms", label: "Live Ingestion" },
-        { value: "250+", label: "Equities Tracked" },
-        { value: "91.4%", label: "Signal Precision" },
+        { value: "2 min", label: "Floor-sheet sync" },
+        { value: "WS", label: "Live market stream" },
+        { value: "Gemini", label: "Assisted signals" },
       ],
-      stack: ["Node.js", "TimescaleDB", "Next.js", "WebSockets"],
+      stack: ["Python", "Node.js", "PostgreSQL", "Redis", "Next.js"],
       liveUrl: "https://nepse.ratosuryaonline.com",
       caseStudyUrl: "/work/nepse-analyser",
       visual: <NepsePipeline />,
@@ -116,14 +111,14 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
       id: "8848-ui",
       slug: "8848-ui",
       category: "developer-tooling",
-      badge: "DESIGN SYSTEM",
+      badge: "OPEN SOURCE",
       title: "8848 UI",
       role: "Creator & Maintainer",
       description:
-        "Open-source React 19 design system with 40+ accessible components, OKLCH mountain tokens, shadcn-compatible registry, and MCP server for AI assistants.",
+        "Open-source React 19 component system with 40+ components, OKLCH tokens, a shadcn-compatible registry, and an MCP server.",
       metrics: [
         { value: "40+", label: "Components" },
-        { value: "5 pkgs", label: "npm Packages" },
+        { value: "7 pkgs", label: "npm Packages" },
         { value: "MCP", label: "AI Server" },
       ],
       stack: ["React 19", "Tailwind CSS v4", "Radix UI", "OKLCH", "MCP"],
@@ -134,80 +129,35 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
     {
       id: "astro-guru",
       slug: "astro-guru",
-      category: "astronomy",
-      badge: "CELESTIAL AI",
+      category: "astrology",
+      badge: "VEDIC ASTROLOGY",
       title: "Astro Guru",
-      role: "Full-Stack Developer · Swiss Ephemeris",
+      role: "Full-Stack Developer",
       description:
-        "Astronomical calculation engine computing precise planetary longitudes, divisional charts (D1 to D60), and transit aspects paired with structured Gemini 1.5 LLM celestial interpretations.",
+        "Vedic astrology app computing sidereal charts and houses with an LLM interface. A personal project, not astronomy research.",
       metrics: [
-        { value: "< 2s", label: "AI Inference" },
-        { value: "12", label: "Houses Calc" },
-        { value: "Exact", label: "Swiss Ephemeris" },
+        { value: "12", label: "Houses" },
+        { value: "Sidereal", label: "Ephemeris" },
+        { value: "LLM", label: "Chart Q&A" },
       ],
-      stack: ["Next.js 15", "Swiss Ephemeris", "Gemini API", "Prisma"],
+      stack: ["React 19", "Vite", "Swiss Ephemeris", "Prisma"],
       liveUrl: "https://astro.ratosuryaonline.com",
       caseStudyUrl: "/work/astro-guru",
       visual: <AstroPipeline />,
     },
-    {
-      id: "research-foundations",
-      slug: "research-foundations",
-      category: "ai",
-      badge: "THEORETICAL FOUNDATION",
-      title: "Agentic Safety & AST Research",
-      role: "Doctoral Research Agenda · Formal Verification",
-      description:
-        "Academic inquiry into deterministic runtime verification gates, sandboxed multi-turn execution, and bounding autonomous reasoning in mission-critical applications.",
-      metrics: [
-        { value: "Formal", label: "AST Checks" },
-        { value: "100%", label: "Deterministic" },
-        { value: "PhD", label: "Candidate" },
-      ],
-      stack: ["Compiler AST", "Static Analysis", "Docker", "Formal Methods"],
-      caseStudyUrl: "/about#research",
-      visual: (
-        <svg viewBox="0 0 400 160" width="100%" height="100%">
-          <rect x="40" y="30" width="140" height="100" rx="8" fill="var(--neutral-background-medium)" stroke="var(--neutral-border-weak)" strokeWidth="1.5" />
-          <text x="110" y="65" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="bold" textAnchor="middle">
-            Bounded Autonomy
-          </text>
-          <text x="110" y="85" fill="var(--neutral-on-background-weak)" fontSize="9" textAnchor="middle">
-            AST Static Guarantees
-          </text>
-          <text x="110" y="105" fill="var(--brand-alpha-strong, #6366f1)" fontSize="9" fontWeight="600" textAnchor="middle">
-            Sub-agent Isolation
-          </text>
-
-          <path d="M 180 80 L 220 80" stroke="var(--neutral-border-strong)" strokeWidth="1.5" markerEnd="url(#arrowhead)" />
-
-          <rect x="220" y="30" width="140" height="100" rx="8" fill="var(--neutral-background-weak)" stroke="var(--brand-alpha-strong, #6366f1)" strokeWidth="1.5" />
-          <text x="290" y="65" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="bold" textAnchor="middle">
-            Doctoral Inquiry
-          </text>
-          <text x="290" y="85" fill="var(--neutral-on-background-weak)" fontSize="9" textAnchor="middle">
-            Formal Verification Gates
-          </text>
-          <text x="290" y="105" fill="var(--brand-alpha-strong, #6366f1)" fontSize="9" fontWeight="600" textAnchor="middle">
-            Kingston MSc &amp; Patan BSc
-          </text>
-        </svg>
-      ),
-    },
   ];
 
   const categories = [
-    { key: "all", label: "All Platforms", count: 7 },
-    { key: "ai", label: "Autonomous AI", count: 2 },
-    { key: "saas", label: "Multi-Tenant SaaS", count: 2 },
-    { key: "fintech", label: "Fintech & Quant", count: 1 },
-    { key: "astronomy", label: "Vedic Astrometry", count: 1 },
-    { key: "developer-tooling", label: "Developer Tools", count: 1 },
+    { key: "all", label: "All Systems", count: 6 },
+    { key: "ai", label: "Agent Tooling", count: 1 },
+    { key: "platforms", label: "Platforms", count: 2 },
+    { key: "fintech", label: "Market Data", count: 1 },
+    { key: "astrology", label: "Astrology", count: 1 },
+    { key: "developer-tooling", label: "Open Source", count: 1 },
   ];
 
-  const filteredSystems = activeCategory === "all"
-    ? systems
-    : systems.filter((s) => s.category === activeCategory);
+  const filteredSystems =
+    activeCategory === "all" ? systems : systems.filter((s) => s.category === activeCategory);
 
   return (
     <div className={styles.container}>
@@ -272,7 +222,7 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
                     variant="secondary"
                     size="s"
                     suffixIcon="arrowUpRight"
-                    label="Live Demo"
+                    label="Live site"
                     fillWidth
                   />
                 )}
@@ -281,7 +231,7 @@ export function SystemsCatalog({ projects }: SystemsCatalogProps) {
                   variant="primary"
                   size="s"
                   suffixIcon="arrowRight"
-                  label={item.category === "ai" && item.id === "research-foundations" ? "Research Agenda" : "Case Study"}
+                  label="Read case study"
                   fillWidth
                 />
               </div>

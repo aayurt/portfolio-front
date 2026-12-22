@@ -2,55 +2,6 @@
 
 import React, { useState } from "react";
 
-interface SectorInsight {
-  sector: string;
-  index: string;
-  change: string;
-  positive: boolean;
-  signal: "BUY" | "ACCUMULATE" | "HOLD" | "WATCH";
-  topMover: string;
-  volume: string;
-}
-
-const SECTOR_DATA: SectorInsight[] = [
-  {
-    sector: "Banking",
-    index: "1,428.45",
-    change: "+1.24%",
-    positive: true,
-    signal: "ACCUMULATE",
-    topMover: "NABIL (+2.4%)",
-    volume: "रू 42.8 Cr",
-  },
-  {
-    sector: "Hydropower",
-    index: "2,842.10",
-    change: "+3.85%",
-    positive: true,
-    signal: "BUY",
-    topMover: "SHPC (+5.8%)",
-    volume: "रू 78.4 Cr",
-  },
-  {
-    sector: "Life Insurance",
-    index: "10,950.30",
-    change: "-0.65%",
-    positive: false,
-    signal: "HOLD",
-    topMover: "NLIC (-1.1%)",
-    volume: "रू 21.2 Cr",
-  },
-  {
-    sector: "Microfinance",
-    index: "4,612.80",
-    change: "+2.15%",
-    positive: true,
-    signal: "BUY",
-    topMover: "CBBL (+3.2%)",
-    volume: "रू 36.5 Cr",
-  },
-];
-
 interface NodeDetail {
   title: string;
   role: string;
@@ -61,32 +12,32 @@ interface NodeDetail {
 
 const NEP_NODES: Record<string, NodeDetail> = {
   scraper: {
-    title: "1. Automated NEPSE Market Scraper",
-    role: "Daily Scheduled Floor-Sheet & Index Ingestion",
-    desc: "Autonomous cron workflows built in n8n periodically pull market close data, turnover, floor-sheet transactions, and broker analytics directly from the Nepal Stock Exchange API.",
-    tech: ["n8n Workflows", "Cheerio / REST", "Cron Triggers", "Edge Cron"],
-    metrics: "250+ Equities · 100% Floor Data",
+    title: "1. Market Data Ingestion",
+    role: "Scraper & Scheduled Sync",
+    desc: "A Python/FastAPI scraper fetches NEPSE quotes and floor sheets; Node.js workers sync floor-sheet rows every two minutes during market hours.",
+    tech: ["Python", "FastAPI", "Scrapling", "Node.js workers"],
+    metrics: "Live quotes · 2-min floor-sheet sync",
   },
   etl: {
-    title: "2. Market Normalization & Timeseries ETL",
-    role: "JSON Structuring & Technical Indicator Computation",
-    desc: "Cleans raw ticker data, reconciles stock splits, computes 20/50/200 Day EMAs, MACD histograms, RSI momentum oscillators, and volume profile levels.",
-    tech: ["PostgreSQL / Timescale", "n8n Data Nodes", "Technical Indicators", "Zod Validation"],
-    metrics: "< 350ms Ingestion Latency",
+    title: "2. Storage, Cache & Streaming",
+    role: "Market Data API",
+    desc: "An Express API stores normalized market data in PostgreSQL, caches hot market summaries in Redis, and broadcasts live updates over WebSocket.",
+    tech: ["PostgreSQL", "Redis", "WebSocket", "Express"],
+    metrics: "Postgres · Redis · WebSocket",
   },
   ai: {
-    title: "3. Multi-Model Financial LLM (Gemini + Ollama)",
-    role: "Quantitative Reasoning & Buy/Hold/Sell Synthesis",
-    desc: "Contextualizes macro market liquidity, broker accumulation patterns, and technical breakouts through Gemini 1.5 Pro and local quantized Ollama LLMs to generate high-conviction signals.",
-    tech: ["Google Gemini API", "Ollama DeepSeek/Llama", "Prompt Guardrails", "Multi-Agent Scoring"],
-    metrics: "91.4% Signal Accuracy",
+    title: "3. Technical Analysis & Gemini Signals",
+    role: "Indicators & AI Analysis",
+    desc: "Charts support RSI, MACD, Bollinger Bands, SMA/EMA overlays, and VWAP. Gemini generates BUY/SELL/HOLD labels with confidence, catalyst, and risk notes; output is educational, not investment advice.",
+    tech: ["RSI", "MACD", "Bollinger Bands", "Gemini"],
+    metrics: "Indicators · Gemini signals",
   },
   client: {
-    title: "4. Nepse Pro Web Terminal & Intelligence Dashboard",
-    role: "Real-time Portfolio Tracker & Signal Station",
-    desc: "A responsive Vite/React financial terminal presenting candlestick charts, depth indicators, live sector heatmaps, and instant automated AI report generation.",
-    tech: ["React 19", "Vite", "TradingView Lightweight", "Tailwind CSS"],
-    metrics: "Live at nepse.ratosuryaonline.com",
+    title: "4. Public Site & Admin",
+    role: "Next.js + React UI",
+    desc: "A Next.js/Payload public site offers dashboard, stock, chart, watchlist, broker, mutual-fund, and merger views, with a separate React admin for operations.",
+    tech: ["Next.js", "Payload CMS", "React 19", "TanStack Query"],
+    metrics: "Public site · Admin panel",
   },
 };
 
@@ -94,7 +45,6 @@ export function NepsePipeline() {
   const [activeNode, setActiveNode] = useState<string>("ai");
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [activeStep, setActiveStep] = useState<number>(2);
-  const [selectedSector, setSelectedSector] = useState<SectorInsight>(SECTOR_DATA[1]);
 
   const handleSimulate = () => {
     if (isSimulating) return;
@@ -160,7 +110,7 @@ export function NepsePipeline() {
               color: "var(--neutral-on-background-strong)",
             }}
           >
-            NEPSE PRO · MARKET ETL & QUANT PIPELINE
+            NEPSE PRO · MARKET DATA & AI PIPELINE
           </span>
         </div>
 
@@ -196,7 +146,7 @@ export function NepsePipeline() {
               transition: "all 0.15s ease",
             }}
           >
-            {isSimulating ? "⚡ Processing Ingestion..." : "▶ Run Market Ingestion"}
+            {isSimulating ? "Previewing..." : "▶ Preview Flow"}
           </button>
         </div>
       </div>
@@ -218,7 +168,9 @@ export function NepsePipeline() {
             y1="50"
             x2="155"
             y2="50"
-            stroke={activeStep >= 1 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"}
+            stroke={
+              activeStep >= 1 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"
+            }
             strokeWidth="2"
             strokeDasharray={activeStep >= 1 ? "none" : "3 3"}
           />
@@ -227,7 +179,9 @@ export function NepsePipeline() {
             y1="50"
             x2="290"
             y2="50"
-            stroke={activeStep >= 2 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"}
+            stroke={
+              activeStep >= 2 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"
+            }
             strokeWidth="2"
             strokeDasharray={activeStep >= 2 ? "none" : "3 3"}
           />
@@ -236,7 +190,9 @@ export function NepsePipeline() {
             y1="50"
             x2="425"
             y2="50"
-            stroke={activeStep >= 3 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"}
+            stroke={
+              activeStep >= 3 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"
+            }
             strokeWidth="2"
             strokeDasharray={activeStep >= 3 ? "none" : "3 3"}
           />
@@ -257,133 +213,209 @@ export function NepsePipeline() {
             textAnchor="middle"
             fontFamily="monospace"
           >
-            ↺ Continuous Daily Close Scraping & Retraining Loop
+            ↺ 2-Minute Floor-Sheet Sync During Market Hours
           </text>
 
           {/* NODE 1: Scraper */}
-          <g onClick={() => setActiveNode("scraper")} style={{ cursor: "pointer" }} transform="translate(15, 10)">
+          <g
+            onClick={() => setActiveNode("scraper")}
+            style={{ cursor: "pointer" }}
+            transform="translate(15, 10)"
+          >
             <rect
               width="105"
               height="75"
               rx="10"
-              fill={activeNode === "scraper" ? "rgba(6, 182, 212, 0.18)" : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"}
-              stroke={activeNode === "scraper" ? "#06b6d4" : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"}
+              fill={
+                activeNode === "scraper"
+                  ? "rgba(6, 182, 212, 0.18)"
+                  : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"
+              }
+              stroke={
+                activeNode === "scraper"
+                  ? "#06b6d4"
+                  : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"
+              }
               strokeWidth={activeNode === "scraper" ? "2" : "1"}
             />
-            <text x="52" y="24" fill="#06b6d4" fontSize="14" textAnchor="middle">🕷️</text>
-            <text x="52" y="42" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="700" textAnchor="middle">n8n Scraper</text>
-            <text x="52" y="56" fill="var(--neutral-on-background-weak)" fontSize="8.5" textAnchor="middle">Daily Floor-Sheet</text>
-            <rect x="20" y="61" width="65" height="12" rx="3" fill="rgba(6, 182, 212, 0.2)" />
-            <text x="52" y="70" fill="#06b6d4" fontSize="7.5" fontWeight="600" textAnchor="middle">250+ Equities</text>
+            <text x="52" y="24" fill="#06b6d4" fontSize="14" textAnchor="middle">
+              🕷️
+            </text>
+            <text
+              x="52"
+              y="42"
+              fill="var(--neutral-on-background-strong)"
+              fontSize="11"
+              fontWeight="700"
+              textAnchor="middle"
+            >
+              Python Scraper
+            </text>
+            <text
+              x="52"
+              y="56"
+              fill="var(--neutral-on-background-weak)"
+              fontSize="8.5"
+              textAnchor="middle"
+            >
+              FastAPI · Scrapling
+            </text>
+            <rect x="14" y="61" width="77" height="12" rx="3" fill="rgba(6, 182, 212, 0.2)" />
+            <text x="52" y="70" fill="#06b6d4" fontSize="7.5" fontWeight="600" textAnchor="middle">
+              Quotes &amp; Floor Sheets
+            </text>
           </g>
 
           {/* NODE 2: Timeseries ETL */}
-          <g onClick={() => setActiveNode("etl")} style={{ cursor: "pointer" }} transform="translate(155, 10)">
+          <g
+            onClick={() => setActiveNode("etl")}
+            style={{ cursor: "pointer" }}
+            transform="translate(155, 10)"
+          >
             <rect
               width="100"
               height="75"
               rx="10"
-              fill={activeNode === "etl" ? "rgba(16, 185, 129, 0.18)" : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"}
-              stroke={activeNode === "etl" ? "#10b981" : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"}
+              fill={
+                activeNode === "etl"
+                  ? "rgba(16, 185, 129, 0.18)"
+                  : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"
+              }
+              stroke={
+                activeNode === "etl"
+                  ? "#10b981"
+                  : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"
+              }
               strokeWidth={activeNode === "etl" ? "2" : "1"}
             />
-            <text x="50" y="24" fill="#10b981" fontSize="14" textAnchor="middle">⚡</text>
-            <text x="50" y="42" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="700" textAnchor="middle">Timeseries ETL</text>
-            <text x="50" y="56" fill="var(--neutral-on-background-weak)" fontSize="8.5" textAnchor="middle">EMA, RSI & MACD</text>
+            <text x="50" y="24" fill="#10b981" fontSize="14" textAnchor="middle">
+              ⚡
+            </text>
+            <text
+              x="50"
+              y="42"
+              fill="var(--neutral-on-background-strong)"
+              fontSize="11"
+              fontWeight="700"
+              textAnchor="middle"
+            >
+              Data &amp; Streaming
+            </text>
+            <text
+              x="50"
+              y="56"
+              fill="var(--neutral-on-background-weak)"
+              fontSize="8.5"
+              textAnchor="middle"
+            >
+              Postgres · Redis · WS
+            </text>
             <rect x="18" y="61" width="64" height="12" rx="3" fill="rgba(16, 185, 129, 0.2)" />
-            <text x="50" y="70" fill="#10b981" fontSize="7.5" fontWeight="600" textAnchor="middle">JSON Normalized</text>
+            <text x="50" y="70" fill="#10b981" fontSize="7.5" fontWeight="600" textAnchor="middle">
+              Express API
+            </text>
           </g>
 
           {/* NODE 3: AI Engine */}
-          <g onClick={() => setActiveNode("ai")} style={{ cursor: "pointer" }} transform="translate(290, 10)">
+          <g
+            onClick={() => setActiveNode("ai")}
+            style={{ cursor: "pointer" }}
+            transform="translate(290, 10)"
+          >
             <rect
               width="100"
               height="75"
               rx="10"
-              fill={activeNode === "ai" ? "rgba(139, 92, 246, 0.18)" : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"}
-              stroke={activeNode === "ai" ? "#8b5cf6" : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"}
+              fill={
+                activeNode === "ai"
+                  ? "rgba(139, 92, 246, 0.18)"
+                  : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"
+              }
+              stroke={
+                activeNode === "ai"
+                  ? "#8b5cf6"
+                  : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"
+              }
               strokeWidth={activeNode === "ai" ? "2" : "1"}
             />
-            <text x="50" y="24" fill="#8b5cf6" fontSize="14" textAnchor="middle">🤖</text>
-            <text x="50" y="42" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="700" textAnchor="middle">Gemini + Ollama</text>
-            <text x="50" y="56" fill="var(--neutral-on-background-weak)" fontSize="8.5" textAnchor="middle">Quantitative Signals</text>
+            <text x="50" y="24" fill="#8b5cf6" fontSize="14" textAnchor="middle">
+              🤖
+            </text>
+            <text
+              x="50"
+              y="42"
+              fill="var(--neutral-on-background-strong)"
+              fontSize="11"
+              fontWeight="700"
+              textAnchor="middle"
+            >
+              Gemini Analysis
+            </text>
+            <text
+              x="50"
+              y="56"
+              fill="var(--neutral-on-background-weak)"
+              fontSize="8.5"
+              textAnchor="middle"
+            >
+              Signals &amp; Risk Notes
+            </text>
             <rect x="15" y="61" width="70" height="12" rx="3" fill="rgba(139, 92, 246, 0.2)" />
-            <text x="50" y="70" fill="#8b5cf6" fontSize="7.5" fontWeight="600" textAnchor="middle">BUY · SELL · HOLD</text>
+            <text x="50" y="70" fill="#8b5cf6" fontSize="7.5" fontWeight="600" textAnchor="middle">
+              RSI · MACD · BB
+            </text>
           </g>
 
           {/* NODE 4: Client Terminal */}
-          <g onClick={() => setActiveNode("client")} style={{ cursor: "pointer" }} transform="translate(425, 10)">
+          <g
+            onClick={() => setActiveNode("client")}
+            style={{ cursor: "pointer" }}
+            transform="translate(425, 10)"
+          >
             <rect
               width="100"
               height="75"
               rx="10"
-              fill={activeNode === "client" ? "rgba(234, 88, 12, 0.18)" : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"}
-              stroke={activeNode === "client" ? "#ea580c" : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"}
+              fill={
+                activeNode === "client"
+                  ? "rgba(234, 88, 12, 0.18)"
+                  : "var(--neutral-background-weak, rgba(128, 128, 128, 0.05))"
+              }
+              stroke={
+                activeNode === "client"
+                  ? "#ea580c"
+                  : "var(--neutral-border-weak, rgba(128, 128, 128, 0.2))"
+              }
               strokeWidth={activeNode === "client" ? "2" : "1"}
             />
-            <text x="50" y="24" fill="#ea580c" fontSize="14" textAnchor="middle">📈</text>
-            <text x="50" y="42" fill="var(--neutral-on-background-strong)" fontSize="11" fontWeight="700" textAnchor="middle">Nepse Pro</text>
-            <text x="50" y="56" fill="var(--neutral-on-background-weak)" fontSize="8.5" textAnchor="middle">Web Terminal</text>
+            <text x="50" y="24" fill="#ea580c" fontSize="14" textAnchor="middle">
+              📈
+            </text>
+            <text
+              x="50"
+              y="42"
+              fill="var(--neutral-on-background-strong)"
+              fontSize="11"
+              fontWeight="700"
+              textAnchor="middle"
+            >
+              Nepse Pro
+            </text>
+            <text
+              x="50"
+              y="56"
+              fill="var(--neutral-on-background-weak)"
+              fontSize="8.5"
+              textAnchor="middle"
+            >
+              Next.js + React
+            </text>
             <rect x="15" y="61" width="70" height="12" rx="3" fill="rgba(234, 88, 12, 0.2)" />
-            <text x="50" y="70" fill="#ea580c" fontSize="7.5" fontWeight="600" textAnchor="middle">Live Dashboard</text>
+            <text x="50" y="70" fill="#ea580c" fontSize="7.5" fontWeight="600" textAnchor="middle">
+              Public Site &amp; Admin
+            </text>
           </g>
         </svg>
-      </div>
-
-      {/* Interactive Sector Intelligence Strip */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "8px",
-          padding: "10px 16px",
-          borderTop: "1px solid var(--neutral-border-weak, rgba(128, 128, 128, 0.12))",
-          background: "var(--neutral-background-medium, rgba(128, 128, 128, 0.02))",
-        }}
-      >
-        <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--neutral-on-background-strong)" }}>
-          Sector Intelligence:
-        </span>
-        <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-          {SECTOR_DATA.map((s) => (
-            <button
-              key={s.sector}
-              onClick={() => setSelectedSector(s)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "5px",
-                padding: "3px 8px",
-                fontSize: "10.5px",
-                borderRadius: "6px",
-                border: `1px solid ${selectedSector.sector === s.sector ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.2))"}`,
-                background: selectedSector.sector === s.sector ? "rgba(16, 185, 129, 0.15)" : "transparent",
-                color: "var(--neutral-on-background-strong)",
-                cursor: "pointer",
-                fontWeight: selectedSector.sector === s.sector ? 700 : 500,
-                transition: "all 0.15s ease",
-              }}
-            >
-              <span>{s.sector}</span>
-              <span style={{ color: s.positive ? "#10b981" : "#ef4444", fontSize: "10px", fontWeight: 700 }}>
-                {s.change}
-              </span>
-              <span
-                style={{
-                  fontSize: "8.5px",
-                  padding: "1px 4px",
-                  borderRadius: "3px",
-                  background: s.signal === "BUY" ? "rgba(16, 185, 129, 0.2)" : "rgba(128,128,128,0.15)",
-                  color: s.signal === "BUY" ? "#10b981" : "var(--neutral-on-background-weak)",
-                  fontWeight: 700,
-                }}
-              >
-                {s.signal}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Node Context Tray */}
@@ -401,7 +433,13 @@ export function NepsePipeline() {
       >
         <div style={{ maxWidth: "400px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "3px" }}>
-            <span style={{ fontWeight: 700, color: "var(--neutral-on-background-strong)", fontSize: "12px" }}>
+            <span
+              style={{
+                fontWeight: 700,
+                color: "var(--neutral-on-background-strong)",
+                fontSize: "12px",
+              }}
+            >
               {curr.title}
             </span>
             <span
@@ -417,13 +455,24 @@ export function NepsePipeline() {
               {curr.role}
             </span>
           </div>
-          <p style={{ margin: 0, fontSize: "11px", color: "var(--neutral-on-background-weak)", lineHeight: 1.4 }}>
+          <p
+            style={{
+              margin: 0,
+              fontSize: "11px",
+              color: "var(--neutral-on-background-weak)",
+              lineHeight: 1.4,
+            }}
+          >
             {curr.desc}
           </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
-          <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", justifyContent: "flex-end" }}>
+        <div
+          style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}
+        >
+          <div
+            style={{ display: "flex", gap: "4px", flexWrap: "wrap", justifyContent: "flex-end" }}
+          >
             {curr.tech.map((t) => (
               <span
                 key={t}
@@ -444,6 +493,17 @@ export function NepsePipeline() {
             ⚡ {curr.metrics}
           </span>
         </div>
+      </div>
+
+      <div
+        style={{
+          padding: "8px 16px",
+          borderTop: "1px solid var(--neutral-border-weak, rgba(128, 128, 128, 0.15))",
+          fontSize: "10px",
+          color: "var(--neutral-on-background-weak)",
+        }}
+      >
+        Illustrative pipeline view. Educational project; not investment advice.
       </div>
     </div>
   );

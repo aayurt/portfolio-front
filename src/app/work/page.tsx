@@ -1,28 +1,28 @@
 import React from "react";
 import { about, baseURL, person } from "@/resources";
-import { getImageUrl, getProjects, getSolutions, getTenantBySlug } from "@/utils/payload";
+import { getImageUrl, getTenantBySlug } from "@/utils/payload";
 import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { SystemsCatalog } from "@/components/work/SystemsCatalog";
 import { SolutionsRails } from "@/components/solutions/SolutionsRails";
+
+const PAGE_DESCRIPTION =
+  "Selected systems and products: ticketing, community accounting, market data, agent tooling, and more.";
+const OG_IMAGE = "/images/og/preview.png";
 
 export async function generateMetadata() {
   const tenant = await getTenantBySlug();
   const name = tenant?.name || person.name;
   return Meta.generate({
     title: `Systems & Products Catalog – ${name}`,
-    description: `Production distributed platforms, autonomous AI engines, quantitative analytics tools, and offline-first applications by ${name}.`,
+    description: PAGE_DESCRIPTION,
     baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(`Systems Catalog – ${name}`)}`,
+    image: OG_IMAGE,
     path: "/work",
   });
 }
 
 export default async function Work() {
-  const [tenant, projects, solutions] = await Promise.all([
-    getTenantBySlug(),
-    getProjects(),
-    getSolutions(),
-  ]);
+  const tenant = await getTenantBySlug();
 
   const name = tenant?.name || person.name;
 
@@ -33,8 +33,8 @@ export default async function Work() {
         baseURL={baseURL}
         path={"/work"}
         title={`${name}'s Systems Catalog`}
-        description={`Production distributed platforms, autonomous AI engines, and offline-first architectures by ${name}`}
-        image={`/api/og/generate?title=${encodeURIComponent(`${name}'s Systems Catalog`)}`}
+        description={PAGE_DESCRIPTION}
+        image={OG_IMAGE}
         author={{
           name: name,
           url: `${baseURL}${about.path}`,
@@ -66,44 +66,38 @@ export default async function Work() {
           style={{ maxWidth: "680px" }}
           wrap="balance"
         >
-          Production distributed platforms, autonomous AI engines, quantitative analytics tools, and offline-first mobile applications.
+          Selected systems and products: ticketing, community accounting, market data, agent
+          tooling, and more.
         </Text>
       </Column>
 
       {/* Filterable 2-Column Systems Catalog (Variant 10) */}
-      <SystemsCatalog projects={projects} />
+      <SystemsCatalog />
 
       {/* Engineering Solutions & Patterns Rails */}
-      {solutions && solutions.length > 0 && (
-        <Column fillWidth gap="l" marginTop="48">
-          <Column fillWidth gap="s">
-            <Text
-              variant="label-default-s"
-              onBackground="neutral-weak"
-              style={{
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                fontFamily: "var(--font-mono, monospace)",
-              }}
-              align="center"
-            >
-              Architectural Blueprints
-            </Text>
-            <Heading variant="heading-strong-xl" align="center">
-              Engineering Solutions &amp; Patterns
-            </Heading>
-            <Text
-              variant="body-default-m"
-              onBackground="neutral-weak"
-              align="center"
-              wrap="balance"
-            >
-              Concrete problem-to-architecture patterns with production benchmark metrics and reference implementations.
-            </Text>
-          </Column>
-          <SolutionsRails solutions={solutions} />
+      <Column fillWidth gap="l" marginTop="48">
+        <Column fillWidth gap="s">
+          <Text
+            variant="label-default-s"
+            onBackground="neutral-weak"
+            style={{
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              fontFamily: "var(--font-mono, monospace)",
+            }}
+            align="center"
+          >
+            Architectural Blueprints
+          </Text>
+          <Heading variant="heading-strong-xl" align="center">
+            Engineering Solutions &amp; Patterns
+          </Heading>
+          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
+            Concrete problem-to-architecture patterns and reference implementations.
+          </Text>
         </Column>
-      )}
+        <SolutionsRails />
+      </Column>
     </Column>
   );
 }

@@ -12,19 +12,22 @@ interface QuerySample {
 const QUERIES: QuerySample[] = [
   {
     question: "What does my 7th house mean?",
-    response: "7th house in Libra with Venus ruling signifies a deep longing for harmonious, balanced partnerships and emotional reciprocity.",
+    response:
+      "7th house in Libra with Venus ruling signifies a deep longing for harmonious, balanced partnerships and emotional reciprocity.",
     focusPlanet: "Venus",
     house: "7th House (Libra)",
   },
   {
     question: "How does Mars in Pisces affect my career?",
-    response: "Mars in 10th/Pisces channels your drive into creative or spiritual leadership, favoring intuitive decision-making over rigid structures.",
+    response:
+      "Mars in 10th/Pisces channels your drive into creative or spiritual leadership, favoring intuitive decision-making over rigid structures.",
     focusPlanet: "Mars",
     house: "10th House (Pisces)",
   },
   {
     question: "When is my Jupiter transit?",
-    response: "Jupiter transiting your 2nd house in Taurus brings expansion in financial stability, values, and family resources over the next 12 months.",
+    response:
+      "Jupiter transiting your 2nd house in Taurus brings expansion in financial stability, values, and family resources over the next 12 months.",
     focusPlanet: "Jupiter",
     house: "2nd House (Taurus)",
   },
@@ -157,7 +160,7 @@ export function AstroPipeline() {
                 marginBottom: "2px",
               }}
             >
-              You asked:
+              Sample question:
             </span>
             <p
               style={{
@@ -246,6 +249,15 @@ export function AstroPipeline() {
               {current.focusPlanet} Active
             </span>
           </div>
+          <p
+            style={{
+              margin: "2px 0 0",
+              fontSize: "10px",
+              color: "var(--neutral-on-background-weak, #888)",
+            }}
+          >
+            Illustrative sample Q&amp;A — not a real chart reading.
+          </p>
         </div>
 
         {/* Right: SVG Natal Chart Wheel */}
@@ -299,12 +311,52 @@ export function AstroPipeline() {
             })}
 
             {/* Planetary Coordinates */}
-            <text x="80" y="20" fill="#eab308" fontSize="8.5" textAnchor="middle" fontWeight="bold">☉ Sun</text>
-            <text x="135" y="55" fill="var(--neutral-on-background-strong, #fff)" fontSize="8.5" textAnchor="middle" fontWeight="bold">☽ Moon</text>
-            <text x="135" y="115" fill="#06b6d4" fontSize="8.5" textAnchor="middle" fontWeight="bold">☿ Mer</text>
-            <text x="80" y="148" fill="#ec4899" fontSize="8.5" textAnchor="middle" fontWeight="bold">♀ Venus</text>
-            <text x="25" y="115" fill="#ef4444" fontSize="8.5" textAnchor="middle" fontWeight="bold">♂ Mars</text>
-            <text x="25" y="55" fill="#a855f7" fontSize="8.5" textAnchor="middle" fontWeight="bold">♃ Jup</text>
+            <text x="80" y="20" fill="#eab308" fontSize="8.5" textAnchor="middle" fontWeight="bold">
+              ☉ Sun
+            </text>
+            <text
+              x="135"
+              y="55"
+              fill="var(--neutral-on-background-strong, #fff)"
+              fontSize="8.5"
+              textAnchor="middle"
+              fontWeight="bold"
+            >
+              ☽ Moon
+            </text>
+            <text
+              x="135"
+              y="115"
+              fill="#06b6d4"
+              fontSize="8.5"
+              textAnchor="middle"
+              fontWeight="bold"
+            >
+              ☿ Mer
+            </text>
+            <text
+              x="80"
+              y="148"
+              fill="#ec4899"
+              fontSize="8.5"
+              textAnchor="middle"
+              fontWeight="bold"
+            >
+              ♀ Venus
+            </text>
+            <text
+              x="25"
+              y="115"
+              fill="#ef4444"
+              fontSize="8.5"
+              textAnchor="middle"
+              fontWeight="bold"
+            >
+              ♂ Mars
+            </text>
+            <text x="25" y="55" fill="#a855f7" fontSize="8.5" textAnchor="middle" fontWeight="bold">
+              ♃ Jup
+            </text>
 
             {/* Center Symbol */}
             <text x="80" y="85" fill="#a855f7" fontSize="13" textAnchor="middle" fontWeight="bold">
@@ -341,7 +393,7 @@ export function AstroPipeline() {
             color: "var(--neutral-on-background-weak, inherit)",
           }}
         >
-          Swiss Ephemeris precision coupled with context-grounded LLM reasoning.
+          Sidereal chart calculations paired with an LLM Q&amp;A interface.
         </span>
         <span
           style={{
@@ -354,7 +406,7 @@ export function AstroPipeline() {
             fontWeight: 600,
           }}
         >
-          &lt;2s Latency
+          Personal project
         </span>
       </div>
     </div>

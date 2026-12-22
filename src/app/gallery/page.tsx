@@ -7,9 +7,9 @@ export async function generateMetadata() {
   const tenant = await getTenantBySlug();
   return Meta.generate({
     title: tenant?.name + " | Gallery",
-    description: tenant?.name + "Collection | Gallery",
+    description: `Selected photographs and visual notes by ${tenant?.name || person.name}.`,
     baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(tenant?.name + " | Gallery")}`,
+    image: "/images/og/preview.png",
     path: "/gallery",
   });
 }
@@ -23,9 +23,9 @@ export default async function Gallery() {
         as="webPage"
         baseURL={baseURL}
         title={tenant?.name + " | Gallery"}
-        description={tenant?.name + "Collection | Gallery"}
+        description={`Selected photographs and visual notes by ${tenant?.name || person.name}.`}
         path="/gallery"
-        image={`/api/og/generate?title=${encodeURIComponent(tenant?.name + " | Gallery")}`}
+        image="/images/og/preview.png"
         author={{
           name: person.name,
           url: `${baseURL}/gallery`,

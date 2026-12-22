@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { Button, Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
 import { about, blog, display, person, routes, work } from "@/resources";
-import { getImageUrl } from "@/utils/payload";
 import { Tenant } from "../../payload-types";
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
@@ -46,7 +45,6 @@ export default TimeDisplay;
 
 export const Header = ({ tenant }: { tenant: Tenant | null }) => {
   const pathname = usePathname() ?? "";
-  const cvUrl = tenant?.cv ? getImageUrl(tenant.cv) : person.resume;
 
   return (
     <>
@@ -90,7 +88,12 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton
+                  prefixIcon="home"
+                  href="/"
+                  selected={pathname === "/"}
+                  aria-label="Home"
+                />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {routes["/about"] && (
@@ -212,14 +215,13 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
               size="s"
               variant="secondary"
             />
-            {cvUrl && (
+            {routes["/academic"] && (
               <Button
-                href={cvUrl}
+                href="/academic"
                 prefixIcon="document"
-                label="Resume"
+                label="CV"
                 size="s"
                 variant="secondary"
-                target="_blank"
               />
             )}
             <Flex s={{ hide: true }}>
@@ -227,7 +229,7 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
             </Flex>
           </Flex>
         </Flex>
-      </Row >
+      </Row>
     </>
   );
 };

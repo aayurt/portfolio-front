@@ -13,16 +13,16 @@ import {
 } from "@/types";
 import { home } from "./index";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://demo.magic-portfolio.com";
+// Canonical site origin used for SEO metadata, schema, OG images and the sitemap.
+const baseURL: string = process.env.NEXT_PUBLIC_BASE_URL || "https://aayurtshrestha.com.np";
 
 const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/work": true,
   "/blog": true,
-  "/publications": true,
   "/research": true,
+  "/academic": true,
   "/gallery": false,
   "/analytics": true,
 };
@@ -35,9 +35,7 @@ const display: DisplayConfig = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes: ProtectedRoutesConfig = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Import and set font for each variant
 import { Geist } from "next/font/google";

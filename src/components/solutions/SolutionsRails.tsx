@@ -1,14 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import styles from "./SolutionsRails.module.scss";
-import type { Solution } from "../../../payload-types";
-
-interface SolutionsRailsProps {
-  solutions?: Solution[];
-}
-
 interface PatternData {
   id: string;
   num: string;
@@ -26,42 +19,48 @@ const DEFAULT_PATTERNS: PatternData[] = [
   {
     id: "multi-tenant-saas",
     num: "PATTERN 01",
-    title: "Multi-Tenant SaaS Platforms",
-    category: "Cloud Architecture",
-    problem: "Data bleed, tenant crosstalk, and escalating infrastructure overhead across fragmented client deployments.",
-    pattern: "Row-level Postgres tenancy with Next.js edge middleware rewrites and a single unified monorepo.",
-    metric: "< 15ms Rewrite · 100% Isolation",
+    title: "Multi-Tenant Event Platforms",
+    category: "Platform Architecture",
+    problem:
+      "Organisers and door staff need role-specific dashboards without running a separate deployment for every event.",
+    pattern:
+      "Afno Events supports organiser, door, and admin roles, with tenant-scoped event management and live ticket check-in. The site itself runs on a multi-tenant Payload admin.",
+    metric: "Role-based dashboards · Tenant-scoped events",
     stack: ["Next.js 15", "Payload CMS 3", "PostgreSQL"],
-    appliedIn: "Afno Events, Syasyah Samaj",
+    appliedIn: "Afno Events",
     slug: "multi-tenant-saas-platforms",
   },
   {
     id: "ai-automation-pipelines",
     num: "PATTERN 02",
-    title: "AI & Automation Pipelines",
-    category: "AI/ML Systems",
-    problem: "Unreliable floor data extraction, runaway cloud API costs, and unverified LLM hallucinations.",
-    pattern: "Hybrid inference: local Ollama for feature extraction, Gemini 1.5 for reasoning, and deterministic AST verification gates.",
-    metric: "91.4% Precision · Sub-2s ETL",
-    stack: ["n8n", "Ollama", "Gemini API", "TimescaleDB"],
-    appliedIn: "Nepse Pro, Hermes Agent",
+    title: "LLM & Data Pipelines",
+    category: "Applied AI",
+    problem:
+      "Market data arrives from fragmented feeds, and turning it into timely, explainable analysis is slow and inconsistent.",
+    pattern:
+      "Nepse Pro ingests NEPSE quotes and floor sheets into PostgreSQL and Redis, streams updates over WebSocket, computes RSI, MACD, and Bollinger indicators, and uses Gemini for labelled signals with risk notes. Scoped as educational, not investment advice.",
+    metric: "2-min floor-sheet sync · WebSocket · Gemini signals",
+    stack: ["Python", "Node.js", "PostgreSQL", "Redis", "Gemini"],
+    appliedIn: "Nepse Pro",
     slug: "ai-automation-pipelines",
   },
   {
     id: "cross-platform-mobile",
     num: "PATTERN 03",
-    title: "Cross-Platform Mobile Development",
-    category: "Mobile Engineering",
-    problem: "Duplicate iOS/Android teams, slow door entry lines, and fraudulent ticket screenshots.",
-    pattern: "Unified Flutter codebase with rolling HMAC QR vouchers, offline SQLite sync, and sub-second camera scanning.",
-    metric: "< 0.8s Gate Scan · 0 Duplicates",
-    stack: ["Flutter 3", "Dart", "Stripe Terminal", "SQLite"],
-    appliedIn: "Afno Mobile Scanner",
+    title: "Offline-First & Cross-Platform",
+    category: "Web & Mobile",
+    problem:
+      "Connectivity gaps at collection sites can stop work exactly when records need to be captured.",
+    pattern:
+      "Syasyah Samaj pairs an IndexedDB-backed React SPA with an outbox sync layer, plus a Tauri desktop client with SQLite storage. Afno Events pairs a Next.js storefront and Flutter app with a live door scanner.",
+    metric: "IndexedDB + SQLite · Outbox sync",
+    stack: ["React 19", "IndexedDB", "Tauri", "Flutter", "Payload CMS 3"],
+    appliedIn: "Syasyah Samaj, Afno Events",
     slug: "cross-platform-mobile-development",
   },
 ];
 
-export const SolutionsRails: React.FC<SolutionsRailsProps> = ({ solutions }) => {
+export const SolutionsRails: React.FC = () => {
   const patterns = DEFAULT_PATTERNS;
 
   return (
@@ -81,9 +80,7 @@ export const SolutionsRails: React.FC<SolutionsRailsProps> = ({ solutions }) => 
             </div>
             <div className={styles.railRow}>
               <span className={styles.railLabel}>Pattern</span>
-              <span className={`${styles.railDesc} ${styles.railDescStrong}`}>
-                {item.pattern}
-              </span>
+              <span className={`${styles.railDesc} ${styles.railDescStrong}`}>{item.pattern}</span>
             </div>
             <div className={styles.railRow}>
               <span className={styles.railLabel}>Applied</span>

@@ -13,38 +13,38 @@ interface NodeDetail {
 const AFNO_NODES: Record<string, NodeDetail> = {
   marketing: {
     title: "1. Discovery & Marketing Engine",
-    role: "Multi-channel Fan Acquisition",
-    desc: "Next.js 15 Web catalog + Flutter mobile app with FCM topic notifications (afno-app-tenant) driving instant community reach across 8+ UK cities.",
-    tech: ["Next.js 15", "Flutter", "FCM Push", "SEO Marquee"],
-    metrics: "8+ UK Cities · 0% Listing Fee",
+    role: "Web & Mobile Discovery",
+    desc: "Next.js 15 web catalog and Flutter mobile app with FCM push notifications for community events.",
+    tech: ["Next.js 15", "Flutter", "FCM Push"],
+    metrics: "Web + Mobile · FCM Push",
   },
   checkout: {
     title: "2. Multi-Tier Stripe Ticketing",
-    role: "Secure Payment & Tier Management",
-    desc: "High-throughput checkout supporting General Admission, VIP tables, Early Bird, and Door entry tiers with automated tax and organiser commission calculation.",
-    tech: ["Stripe Connect", "Payload Hooks", "PostgreSQL", "Atomic Locks"],
-    metrics: "Sub-second Transaction · Zero Duplicate Tix",
+    role: "Payment & Tier Management",
+    desc: "Stripe checkout with configurable ticket tiers (for example GA, VIP, and Early Bird) and per-tier stock limits.",
+    tech: ["Stripe", "Payload Hooks", "PostgreSQL"],
+    metrics: "Configurable tiers · Stripe Checkout",
   },
   issuance: {
     title: "3. Dynamic QR Code Ticket Issuing",
-    role: "Cryptographic Ticket Delivery",
-    desc: "Instant generation of HMAC-SHA256 tamper-proof QR code passes, delivered via Resend transactional emails, Apple Wallet pass links, and in-app offline tickets.",
-    tech: ["HMAC-SHA256", "Resend API", "PDF Generator", "Apple PassKit"],
-    metrics: "100% Deliverability · Anti-counterfeit",
+    role: "Ticket Delivery",
+    desc: "QR ticket passes generated for each purchase, delivered by transactional email and cached in the mobile app.",
+    tech: ["QR tickets", "Email delivery", "Mobile ticket cache"],
+    metrics: "QR delivery · In-app passes",
   },
   scanner: {
-    title: "4. Venue Door Scanner PWA",
-    role: "Real-time Access Control",
-    desc: "Dedicated organiser gate scanner (/organiser/door-scanner) enabling camera-based ticket validation with sub-second barcode decoding and offline caching.",
-    tech: ["Camera Barcode API", "Zebra / Laser support", "PWA Cache", "WebSocket"],
-    metrics: "< 0.8s Gate Scan · Double-entry Prevention",
+    title: "4. Venue Door Scanner",
+    role: "Door Access",
+    desc: "Organiser door scanner for camera-based ticket validation against the live check-in API.",
+    tech: ["Camera barcode API", "Role-based access", "Live check-in"],
+    metrics: "Camera validation · Live check-in",
   },
   dashboard: {
-    title: "5. Promoter Studio & Analytics",
-    role: "Multi-Tenant Organiser Insights",
-    desc: "Self-service promoter portal with live attendance meters, real-time ticket sales tracking, tier capacity limits, and marketing campaign performance.",
-    tech: ["Payload Multi-tenant", "Tailwind CSS", "Recharts", "Role Access"],
-    metrics: "Real-time Capacity · Promoter Autonomy",
+    title: "5. Organiser Dashboard",
+    role: "Organiser Tools",
+    desc: "Self-service organiser dashboard with attendance totals, ticket sales, tier capacity, and team roles.",
+    tech: ["Payload multi-tenant", "Tailwind CSS", "Role-based access"],
+    metrics: "Organiser dashboard · Tier limits",
   },
 };
 
@@ -159,19 +159,17 @@ export function AfnoPipeline() {
                   borderRadius: "6px",
                   border: "none",
                   cursor: "pointer",
-                  background:
-                    activePlatform === platform
-                      ? "#e11d48"
-                      : "transparent",
-                  color: activePlatform === platform ? "#ffffff" : "var(--neutral-on-background-weak)",
+                  background: activePlatform === platform ? "#e11d48" : "transparent",
+                  color:
+                    activePlatform === platform ? "#ffffff" : "var(--neutral-on-background-weak)",
                   transition: "all 0.2s ease",
                 }}
               >
                 {platform === "web"
                   ? "🌐 Web App"
                   : platform === "mobile"
-                  ? "📱 Mobile App"
-                  : "🎟️ Door Scanner"}
+                    ? "📱 Mobile App"
+                    : "🎟️ Door Scanner"}
               </button>
             ))}
           </div>
@@ -185,9 +183,7 @@ export function AfnoPipeline() {
               fontWeight: 700,
               borderRadius: "7px",
               border: "1px solid rgba(225, 29, 72, 0.4)",
-              background: isSimulating
-                ? "rgba(225, 29, 72, 0.2)"
-                : "rgba(225, 29, 72, 0.12)",
+              background: isSimulating ? "rgba(225, 29, 72, 0.2)" : "rgba(225, 29, 72, 0.12)",
               color: "#e11d48",
               cursor: isSimulating ? "default" : "pointer",
               display: "flex",
@@ -198,7 +194,9 @@ export function AfnoPipeline() {
           >
             {isSimulating ? (
               <>
-                <span style={{ display: "inline-block", animation: "spin 1s linear infinite" }}>⚙</span>
+                <span style={{ display: "inline-block", animation: "spin 1s linear infinite" }}>
+                  ⚙
+                </span>
                 Simulating Step {simStep}/5...
               </>
             ) : (
@@ -210,10 +208,7 @@ export function AfnoPipeline() {
 
       {/* SVG Pipeline Canvas */}
       <div style={{ padding: "16px 12px 6px", position: "relative" }}>
-        <svg
-          viewBox="0 0 860 210"
-          style={{ width: "100%", height: "auto", overflow: "visible" }}
-        >
+        <svg viewBox="0 0 860 210" style={{ width: "100%", height: "auto", overflow: "visible" }}>
           <defs>
             <linearGradient id="afnoLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#e11d48" stopOpacity="0.8" />
@@ -282,7 +277,7 @@ export function AfnoPipeline() {
             fontFamily="monospace"
             textAnchor="middle"
           >
-            ↺ Real-time Sales & Capacity Telemetry to Promoter Dashboard
+            ↺ Sales & Capacity Updates to Organiser Dashboard
           </text>
 
           {/* NODE 1: Marketing & Discovery */}
@@ -331,7 +326,7 @@ export function AfnoPipeline() {
             </text>
             <rect x="25" y="76" width="75" height="15" rx="4" fill="rgba(225, 29, 72, 0.2)" />
             <text x="62" y="87" fill="#e11d48" fontSize="8.5" fontWeight="600" textAnchor="middle">
-              8+ UK Cities
+              Web + Mobile
             </text>
           </g>
 
@@ -381,7 +376,7 @@ export function AfnoPipeline() {
             </text>
             <rect x="22" y="76" width="76" height="15" rx="4" fill="rgba(99, 102, 241, 0.2)" />
             <text x="60" y="87" fill="#6366f1" fontSize="8.5" fontWeight="600" textAnchor="middle">
-              Zero Locking
+              Tier Management
             </text>
           </g>
 
@@ -427,15 +422,15 @@ export function AfnoPipeline() {
               fontSize="9"
               textAnchor="middle"
             >
-              HMAC Cryptographic
+              QR + Email
             </text>
             <rect x="22" y="76" width="76" height="15" rx="4" fill="rgba(16, 185, 129, 0.2)" />
             <text x="60" y="87" fill="#10b981" fontSize="8.5" fontWeight="600" textAnchor="middle">
-              Resend + PDF
+              Cached In-App
             </text>
           </g>
 
-          {/* NODE 4: Door Scanner PWA */}
+          {/* NODE 4: Door Scanner (web) */}
           <g
             onClick={() => setSelectedNode("scanner")}
             style={{ cursor: "pointer" }}
@@ -477,15 +472,15 @@ export function AfnoPipeline() {
               fontSize="9"
               textAnchor="middle"
             >
-              Sub-second Access
+              Camera Validation
             </text>
             <rect x="25" y="76" width="70" height="15" rx="4" fill="rgba(245, 158, 11, 0.2)" />
             <text x="60" y="87" fill="#f59e0b" fontSize="8.5" fontWeight="600" textAnchor="middle">
-              &lt; 0.8s Check-in
+              Live Check-in
             </text>
           </g>
 
-          {/* NODE 5: Promoter Studio */}
+          {/* NODE 5: Organiser Dashboard */}
           <g
             onClick={() => setSelectedNode("dashboard")}
             style={{ cursor: "pointer" }}
@@ -527,7 +522,7 @@ export function AfnoPipeline() {
               fontSize="9"
               textAnchor="middle"
             >
-              Live Capacity
+              Capacity
             </text>
             <rect x="15" y="76" width="65" height="15" rx="4" fill="rgba(139, 92, 246, 0.2)" />
             <text x="47" y="87" fill="#8b5cf6" fontSize="8.5" fontWeight="600" textAnchor="middle">
@@ -580,7 +575,9 @@ export function AfnoPipeline() {
           </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px", alignItems: "flex-end" }}>
+        <div
+          style={{ display: "flex", flexDirection: "column", gap: "6px", alignItems: "flex-end" }}
+        >
           <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
             {currentNode.tech.map((t) => (
               <span
@@ -602,6 +599,16 @@ export function AfnoPipeline() {
             ⚡ {currentNode.metrics}
           </span>
         </div>
+      </div>
+      <div
+        style={{
+          padding: "8px 16px",
+          borderTop: "1px solid var(--neutral-border-weak, rgba(128, 128, 128, 0.15))",
+          fontSize: "10px",
+          color: "var(--neutral-on-background-weak, #888)",
+        }}
+      >
+        Illustrative architecture walkthrough; no live run is triggered.
       </div>
     </div>
   );

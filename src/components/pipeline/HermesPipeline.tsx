@@ -11,48 +11,48 @@ interface NodeDetail {
 const NODE_DETAILS: Record<string, NodeDetail> = {
   task: {
     title: "1. Task Intake & Analysis",
-    desc: "Analyzes user request, repository AST, and project dependencies into an actionable specification.",
+    desc: "Reads the request and repository context and turns it into a scoped task specification.",
     tags: ["Issue", "Spec", "AST Analysis"],
   },
   planner: {
     title: "2. Hermes Planner (Brain)",
-    desc: "Decomposes complex requests into a directed acyclic graph (DAG) of parallel subtasks with skill injection.",
+    desc: "Splits a request into a directed acyclic graph (DAG) of smaller tasks with scoped instructions.",
     tags: ["DAG Planner", "Skills", "Memory"],
   },
   worker1: {
     title: "3a. Worker 01 (Dev & Test)",
-    desc: "Executes test-driven development (TDD), generating tests and fixing code against failure outputs.",
+    desc: "Explores test-first changes, writing tests and iterating against failure output.",
     tags: ["TDD", "Jest / Vitest", "Logic"],
   },
   worker2: {
     title: "3b. Worker 02 (API Contract)",
-    desc: "Updates schemas, Payload collections, GraphQL/REST endpoints, and type declarations.",
+    desc: "Updates schemas, Payload collections, API endpoints, and type declarations.",
     tags: ["Payload CMS", "Types", "Contracts"],
   },
   worker3: {
     title: "3c. Worker 03 (Refactor)",
-    desc: "Performs AST-level refactors, code deduplication, and dependency cleanups.",
+    desc: "Performs AST-guided refactors and dependency cleanups.",
     tags: ["Refactoring", "Clean Code", "AST"],
   },
   tools: {
     title: "4. Sandboxed Tool Integration",
-    desc: "Runs operations inside isolated Docker containers using MCP (Model Context Protocol) and Git CLI.",
+    desc: "Runs operations in Docker containers using MCP (Model Context Protocol) tools and Git.",
     tags: ["Docker Sandbox", "MCP Protocol", "Git"],
   },
   eval: {
     title: "5. Review & Evaluation Gate",
-    desc: "Automated gate enforcing zero linter errors, passing test suites, and clean builds before merge.",
-    tags: ["Lint Gate", "E2E Tests", "Typecheck"],
+    desc: "A review gate that uses compilation, lint, and test results to decide whether a change can proceed.",
+    tags: ["Lint Gate", "Tests", "Typecheck"],
   },
   done: {
-    title: "6. Production Merge (Done)",
-    desc: "Atomic commit with work log verification, pushed to main branch with automated notification.",
-    tags: ["Atomic Commit", "Origin Main", "Telegram Alert"],
+    title: "6. Review & Merge (Design Target)",
+    desc: "Accepted changes are committed with a work log and queued for human review before merging.",
+    tags: ["Atomic Commit", "Work Log", "Human Review"],
   },
   retry: {
     title: "Self-Correction Loop",
-    desc: "When verification fails, captures error stack traces and loops back to workers for automated healing.",
-    tags: ["Self-Correction", "Feedback Loop", "Max Retries"],
+    desc: "When verification fails, error output can be returned to a worker for a limited number of correction attempts.",
+    tags: ["Feedback Loop", "Bounded Retries", "Error Output"],
   },
 };
 
@@ -166,10 +166,7 @@ export function HermesPipeline() {
 
       {/* Main SVG Graph */}
       <div style={{ position: "relative", width: "100%", padding: "12px 8px" }}>
-        <svg
-          viewBox="0 0 540 270"
-          style={{ width: "100%", height: "auto", display: "block" }}
-        >
+        <svg viewBox="0 0 540 270" style={{ width: "100%", height: "auto", display: "block" }}>
           <defs>
             <linearGradient id="hermesGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.8" />
@@ -235,7 +232,7 @@ export function HermesPipeline() {
             strokeWidth="2"
           />
 
-          {/* Eval -> Done (Right) */}
+          {/* Eval -> Merge (Right) */}
           <path
             d="M 330 236 L 415 236"
             stroke={simStep >= 6 ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"}
@@ -274,8 +271,16 @@ export function HermesPipeline() {
               width="140"
               height="24"
               rx="12"
-              fill={activeNode === "task" ? "rgba(6, 182, 212, 0.2)" : "var(--neutral-background-medium, rgba(128,128,128,0.1))"}
-              stroke={activeNode === "task" ? "#06b6d4" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "task"
+                  ? "rgba(6, 182, 212, 0.2)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.1))"
+              }
+              stroke={
+                activeNode === "task"
+                  ? "#06b6d4"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.5"
             />
             <text
@@ -301,8 +306,16 @@ export function HermesPipeline() {
               width="150"
               height="38"
               rx="8"
-              fill={activeNode === "planner" ? "rgba(6, 182, 212, 0.25)" : "var(--neutral-background-medium, rgba(128,128,128,0.1))"}
-              stroke={activeNode === "planner" ? "#06b6d4" : "var(--neutral-border-weak, rgba(128,128,128,0.3))"}
+              fill={
+                activeNode === "planner"
+                  ? "rgba(6, 182, 212, 0.25)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.1))"
+              }
+              stroke={
+                activeNode === "planner"
+                  ? "#06b6d4"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.3))"
+              }
               strokeWidth="1.5"
             />
             <text
@@ -337,8 +350,16 @@ export function HermesPipeline() {
               width="130"
               height="36"
               rx="6"
-              fill={activeNode === "worker1" ? "rgba(6, 182, 212, 0.2)" : "var(--neutral-background-medium, rgba(128,128,128,0.08))"}
-              stroke={activeNode === "worker1" ? "#06b6d4" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "worker1"
+                  ? "rgba(6, 182, 212, 0.2)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.08))"
+              }
+              stroke={
+                activeNode === "worker1"
+                  ? "#06b6d4"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.2"
             />
             <text
@@ -373,8 +394,16 @@ export function HermesPipeline() {
               width="130"
               height="36"
               rx="6"
-              fill={activeNode === "worker2" ? "rgba(139, 92, 246, 0.2)" : "var(--neutral-background-medium, rgba(128,128,128,0.08))"}
-              stroke={activeNode === "worker2" ? "#8b5cf6" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "worker2"
+                  ? "rgba(139, 92, 246, 0.2)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.08))"
+              }
+              stroke={
+                activeNode === "worker2"
+                  ? "#8b5cf6"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.2"
             />
             <text
@@ -409,8 +438,16 @@ export function HermesPipeline() {
               width="130"
               height="36"
               rx="6"
-              fill={activeNode === "worker3" ? "rgba(6, 182, 212, 0.2)" : "var(--neutral-background-medium, rgba(128,128,128,0.08))"}
-              stroke={activeNode === "worker3" ? "#06b6d4" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "worker3"
+                  ? "rgba(6, 182, 212, 0.2)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.08))"
+              }
+              stroke={
+                activeNode === "worker3"
+                  ? "#06b6d4"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.2"
             />
             <text
@@ -445,8 +482,16 @@ export function HermesPipeline() {
               width="150"
               height="28"
               rx="6"
-              fill={activeNode === "tools" ? "rgba(139, 92, 246, 0.25)" : "var(--neutral-background-medium, rgba(128,128,128,0.1))"}
-              stroke={activeNode === "tools" ? "#8b5cf6" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "tools"
+                  ? "rgba(139, 92, 246, 0.25)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.1))"
+              }
+              stroke={
+                activeNode === "tools"
+                  ? "#8b5cf6"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.2"
             />
             <text
@@ -472,8 +517,16 @@ export function HermesPipeline() {
               width="120"
               height="32"
               rx="6"
-              fill={activeNode === "eval" ? "rgba(16, 185, 129, 0.25)" : "var(--neutral-background-medium, rgba(128,128,128,0.1))"}
-              stroke={activeNode === "eval" ? "#10b981" : "var(--neutral-border-weak, rgba(128,128,128,0.25))"}
+              fill={
+                activeNode === "eval"
+                  ? "rgba(16, 185, 129, 0.25)"
+                  : "var(--neutral-background-medium, rgba(128,128,128,0.1))"
+              }
+              stroke={
+                activeNode === "eval"
+                  ? "#10b981"
+                  : "var(--neutral-border-weak, rgba(128,128,128,0.25))"
+              }
               strokeWidth="1.5"
             />
             <text
@@ -498,7 +551,7 @@ export function HermesPipeline() {
             </text>
           </g>
 
-          {/* Node 6: Done (Pass) */}
+          {/* Node 6: Review & Merge */}
           <g
             onClick={() => setActiveNode("done")}
             style={{ cursor: "pointer" }}
@@ -512,15 +565,8 @@ export function HermesPipeline() {
               stroke="#10b981"
               strokeWidth="1.5"
             />
-            <text
-              x="52"
-              y="20"
-              textAnchor="middle"
-              fill="#10b981"
-              fontSize="10"
-              fontWeight="700"
-            >
-              ✓ Done (Main)
+            <text x="52" y="20" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="700">
+              ✓ Merge Gate
             </text>
           </g>
         </svg>
@@ -576,6 +622,16 @@ export function HermesPipeline() {
         >
           {selected.desc}
         </p>
+      </div>
+      <div
+        style={{
+          padding: "8px 16px",
+          borderTop: "1px solid var(--neutral-border-weak, rgba(128, 128, 128, 0.15))",
+          fontSize: "10px",
+          color: "var(--neutral-on-background-weak, #888)",
+        }}
+      >
+        Illustrative architecture walkthrough; no live run is triggered.
       </div>
     </div>
   );

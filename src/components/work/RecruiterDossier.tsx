@@ -20,46 +20,52 @@ export function RecruiterDossier({
       {/* Header bar */}
       <div className={styles.headerRow}>
         <div className={styles.titleArea}>
-          <span className={styles.dossierBadge}>RECRUITER TELEMETRY</span>
-          <h2 className={styles.dossierTitle}>Candidate Dossier · Staff / Senior Systems & Full-Stack</h2>
+          <span className={styles.dossierBadge}>PROFILE SNAPSHOT</span>
+          <h2 className={styles.dossierTitle}>
+            Software Engineer · Applied AI &amp; Production Systems
+          </h2>
         </div>
         <div className={styles.statusPill}>
           <span className={styles.statusDot} />
-          <span>OPEN TO WORK</span>
+          <span>OPEN TO RESEARCH &amp; ENGINEERING</span>
         </div>
       </div>
 
       {/* 4-Column Technical Metrics */}
       <div className={styles.metricsGrid}>
         <div className={styles.metricBlock}>
-          <span className={styles.metricIndex}>01 / ARCHITECTURE</span>
-          <div className={styles.metricName}>Distributed & Offline</div>
+          <span className={styles.metricIndex}>01 / SYSTEMS</span>
+          <div className={styles.metricName}>Production Platforms</div>
           <p className={styles.metricDetail}>
-            Next.js 15 SSR, React 19, IndexedDB cache-first state machines, and atomic PostgreSQL transactions.
+            Next.js, React, Payload CMS, PostgreSQL, offline-first web apps, and Flutter mobile
+            clients.
           </p>
         </div>
 
         <div className={styles.metricBlock}>
-          <span className={styles.metricIndex}>02 / AGENTIC & QUANT AI</span>
-          <div className={styles.metricName}>Multi-Agent DAGs & Signals</div>
+          <span className={styles.metricIndex}>02 / APPLIED AI</span>
+          <div className={styles.metricName}>Agentic Systems</div>
           <p className={styles.metricDetail}>
-            Autonomous subagent orchestration, AST evaluation gates, local Ollama inference & financial ETL.
+            DAG-based task planning with Docker-isolated workers, MCP tooling, and test/lint
+            feedback loops.
           </p>
         </div>
 
         <div className={styles.metricBlock}>
-          <span className={styles.metricIndex}>03 / PRODUCTION SLA</span>
-          <div className={styles.metricName}>Low-Latency Execution</div>
+          <span className={styles.metricIndex}>03 / RESEARCH</span>
+          <div className={styles.metricName}>Reliable Agentic Software</div>
           <p className={styles.metricDetail}>
-            &lt; 50ms agent dispatch, &lt; 0.8s door ticket scanning, and zero race conditions under drop load.
+            Independent notes on verification, evaluation, and human oversight for autonomous code
+            changes and clinical AI.
           </p>
         </div>
 
         <div className={styles.metricBlock}>
           <span className={styles.metricIndex}>04 / CORE STACK</span>
-          <div className={styles.metricName}>Full-Stack & Cloud</div>
+          <div className={styles.metricName}>Full-Stack &amp; Infrastructure</div>
           <p className={styles.metricDetail}>
-            TypeScript, Python (Asyncio), Docker, Payload CMS 3.75, Nginx, Flutter & Linux VPS automation.
+            TypeScript, React/Next.js, Flutter, Docker, Payload CMS, PostgreSQL, Nginx, and Linux
+            VPS deployment.
           </p>
         </div>
       </div>
@@ -67,13 +73,12 @@ export function RecruiterDossier({
       {/* Quick Actions Row */}
       <div className={styles.actionsRow}>
         <div className={styles.specsNote}>
-          Kathmandu (UTC+5:45) · 4+ hrs US/UK/EU overlap · Remote / Relocation / Full-Time{" "}
-          <span style={{color:"#0891b2", fontWeight:700}}>Impact: 5 npm packages (8848 UI) · 40+ components · &lt;50ms dispatch · 0 oversells</span>
+          Kathmandu (UTC+5:45) · Remote / Relocation · Full-Time or PhD
         </div>
 
         <div className={styles.buttonGroup}>
           <a
-            href={`mailto:${email}?subject=${encodeURIComponent("Technical Opportunity / Candidate Inquiry")}`}
+            href={`mailto:${email}?subject=${encodeURIComponent("Research or Engineering Inquiry")}`}
             className={styles.primaryBtn}
           >
             ✉ Email Directly
@@ -94,8 +99,8 @@ export function RecruiterDossier({
           >
             LinkedIn ↗
           </a>
-          <Link href="/about" className={styles.secondaryBtn}>
-            Full CV & Bio →
+          <Link href="/academic" className={styles.secondaryBtn}>
+            Academic CV &amp; Research →
           </Link>
         </div>
       </div>

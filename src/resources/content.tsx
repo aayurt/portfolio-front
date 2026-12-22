@@ -1,14 +1,4 @@
-import {
-  About,
-  Blog,
-  Gallery,
-  Home,
-  Newsletter,
-  Person,
-  Research,
-  Social,
-  Work,
-} from "@/types";
+import { About, Blog, Gallery, Home, Newsletter, Person, Research, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -69,8 +59,9 @@ const home: Home = {
   path: "/",
   image: "/images/og/preview.png",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  title: `${person.name} — Software Engineer & Applied AI`,
+  description:
+    "Portfolio of Aayurt Shrestha, software engineer working on reliable agentic systems, production platforms, and independent research notes.",
   headline: (
     <>
       <div
@@ -88,6 +79,7 @@ const home: Home = {
         >
           <img
             src={"/images/og/preview.png"}
+            alt=""
             style={{
               width: "12rem",
               height: "12rem",
@@ -116,9 +108,8 @@ const home: Home = {
   },
   subline: (
     <>
-      Full-Stack Engineer & Product Builder. I specialize in crafting seamless
-      user experiences and robust architectures. Currently freelancing and
-      developing independent projects.
+      Software engineer building production web, mobile, and AI systems. I also write research notes
+      on making autonomous agents reliable and accountable.
     </>
   ),
 };
@@ -144,12 +135,11 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Full-stack software engineer with a curious mindset and a passion for
-        building thoughtful, high-quality products. I combine technical depth
-        with an entrepreneurial approach — taking ownership, driving initiatives
-        forward, and delivering real, measurable results. Known for my energy,
-        adaptability, and bias toward action, I focus on creating meaningful
-        impact rather than just shipping features.
+        Full-stack software engineer with a curious mindset and a passion for building thoughtful,
+        high-quality products. I combine technical depth with an entrepreneurial approach — taking
+        ownership, driving initiatives forward, and delivering real, measurable results. Known for
+        my energy, adaptability, and bias toward action, I focus on creating meaningful impact
+        rather than just shipping features.
       </>
     ),
   },
@@ -186,33 +176,26 @@ const about: About = {
         role: "Software Engineer",
         achievements: [
           <>
-            Led architecture and delivery of scalable features within a
-            multi-tenant recruitment marketing platform.
+            Led architecture and delivery of scalable features within a multi-tenant recruitment
+            marketing platform.
           </>,
           <>
-            Built a real-time, Slack-style chat system supporting thousands of
-            concurrent users during live events.
+            Built a real-time, Slack-style chat system supporting thousands of concurrent users
+            during live events.
           </>,
           <>
-            Designed batch and streaming pipelines powering workflows,
-            automation, and search infrastructure.
+            Designed batch and streaming pipelines powering workflows, automation, and search
+            infrastructure.
+          </>,
+          <>Integrated AI/LLM-powered features to enhance personalisation and user experience.</>,
+          <>
+            Led frontend modernisation using Next.js, improving performance, SEO, and accessibility
+            compliance.
           </>,
           <>
-            Integrated AI/LLM-powered features to enhance personalisation and
-            user experience.
+            Delivered secure public APIs enabling third-party integrations and faster onboarding.
           </>,
-          <>
-            Led frontend modernisation using Next.js, improving performance,
-            SEO, and accessibility compliance.
-          </>,
-          <>
-            Delivered secure public APIs enabling third-party integrations and
-            faster onboarding.
-          </>,
-          <>
-            Mentored engineers and improved team standards, testing, and
-            processes.
-          </>,
+          <>Mentored engineers and improved team standards, testing, and processes.</>,
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
@@ -230,30 +213,26 @@ const about: About = {
         role: "Software Engineer",
         achievements: [
           <>
-            Designed and developed bespoke full-stack web and Flutter mobile
-            applications supporting bookings, asset tracking, and operational
-            workflows.
+            Designed and developed bespoke full-stack web and Flutter mobile applications supporting
+            bookings, asset tracking, and operational workflows.
           </>,
           <>
-            Owned features end-to-end from requirements through deployment,
-            working directly with stakeholders.
+            Owned features end-to-end from requirements through deployment, working directly with
+            stakeholders.
           </>,
           <>
-            Built a visual API query editor enabling dynamic, schema-driven
-            queries without engineering support.
+            Built a visual API query editor enabling dynamic, schema-driven queries without
+            engineering support.
           </>,
           <>
-            Implemented Redis caching and backend optimisations to improve
-            performance and reduce response times.
+            Implemented Redis caching and backend optimisations to improve performance and reduce
+            response times.
           </>,
           <>
-            Contributed to system architecture, API design, and shared service
-            foundations used across products.
+            Contributed to system architecture, API design, and shared service foundations used
+            across products.
           </>,
-          <>
-            Supported releases, bug fixes, and production monitoring to ensure
-            reliability.
-          </>,
+          <>Supported releases, bug fixes, and production monitoring to ensure reliability.</>,
         ],
         images: [],
       },
@@ -263,29 +242,20 @@ const about: About = {
         role: "Software Engineer",
         achievements: [
           <>
-            Delivered full-stack features across multiple government and client
-            applications from UI design to backend and database implementation.
+            Delivered full-stack features across multiple government and client applications from UI
+            design to backend and database implementation.
           </>,
           <>
-            Built offline-first and low-bandwidth solutions for rural
-            environments with limited internet connectivity.
+            Built offline-first and low-bandwidth solutions for rural environments with limited
+            internet connectivity.
           </>,
           <>
-            Developed transaction tracking, reporting, and admin tools for
-            cooperative market management systems.
+            Developed transaction tracking, reporting, and admin tools for cooperative market
+            management systems.
           </>,
-          <>
-            Translated wireframes into responsive, accessible frontend
-            interfaces.
-          </>,
-          <>
-            Mentored junior developers and improved documentation and team
-            knowledge sharing.
-          </>,
-          <>
-            Managed deployments and Apache server configuration across company
-            domains.
-          </>,
+          <>Translated wireframes into responsive, accessible frontend interfaces.</>,
+          <>Mentored junior developers and improved documentation and team knowledge sharing.</>,
+          <>Managed deployments and Apache server configuration across company domains.</>,
         ],
         images: [],
       },
@@ -297,15 +267,11 @@ const about: About = {
     institutions: [
       {
         name: "Kingston University | London",
-        description: (
-          <>Studied masters in Software engineering with management studies.</>
-        ),
+        description: <>Studied masters in Software engineering with management studies.</>,
       },
       {
         name: "Patan Campus | Lalitpur, Nepal",
-        description: (
-          <>Studied bachelors in Computer Science and Information Technology.</>
-        ),
+        description: <>Studied bachelors in Computer Science and Information Technology.</>,
       },
     ],
   },
@@ -317,8 +283,8 @@ const about: About = {
         title: "Frontend Engineering",
         description: (
           <>
-            Building modern, performant, and accessible UIs with React
-            ecosystems and rich editing experiences.
+            Building modern, performant, and accessible UIs with React ecosystems and rich editing
+            experiences.
           </>
         ),
         tags: [
@@ -336,8 +302,8 @@ const about: About = {
         title: "Backend & APIs",
         description: (
           <>
-            Designing scalable APIs, modular services, and multi-tenant systems
-            with clean architecture.
+            Designing scalable APIs, modular services, and multi-tenant systems with clean
+            architecture.
           </>
         ),
         tags: [
@@ -355,8 +321,8 @@ const about: About = {
         title: "Authentication & Security",
         description: (
           <>
-            Implementing secure login systems including SSO, OAuth, OTP flows,
-            MFA, and role-based access control.
+            Implementing secure login systems including SSO, OAuth, OTP flows, MFA, and role-based
+            access control.
           </>
         ),
         tags: [
@@ -373,8 +339,8 @@ const about: About = {
         title: "Realtime & Collaboration",
         description: (
           <>
-            Building live chat, presence tracking, and event-driven features for
-            collaborative experiences.
+            Building live chat, presence tracking, and event-driven features for collaborative
+            experiences.
           </>
         ),
         tags: [
@@ -389,8 +355,8 @@ const about: About = {
         title: "DevOps & Tooling",
         description: (
           <>
-            Shipping reliable software with containerization, testing, and
-            modern developer workflows.
+            Shipping reliable software with containerization, testing, and modern developer
+            workflows.
           </>
         ),
         tags: [
@@ -405,9 +371,8 @@ const about: About = {
         title: "Automation & AI Integration",
         description: (
           <>
-            Designing intelligent workflows and AI-powered features using
-            automation tools, LLMs, and third-party integrations to streamline
-            processes and enhance user experiences.
+            Designing intelligent workflows and AI-powered features using automation tools, LLMs,
+            and third-party integrations to streamline processes and enhance user experiences.
           </>
         ),
         tags: [
@@ -480,8 +445,8 @@ const blog: Blog = {
   label: "Blog",
   title: "Writing about design and tech...",
   description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  // Blog posts are managed in Payload CMS and fetched via src/utils/payload.ts.
+  // All public posts are listed on the /blog route.
 };
 
 const work: Work = {
@@ -489,27 +454,26 @@ const work: Work = {
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  // Projects are managed in Payload CMS and fetched via src/utils/payload.ts.
+  // The featured set is listed on /work and /home.
 };
 
 const research: Research = {
   display: true,
-  title: "Research",
+  title: "Research Direction",
   description: (
     <>
-      Exploring agentic AI systems, LLM-driven automation, and human-in-the-loop
-      workflows — and how they apply to healthcare, finance, and real-world
-      operations.
+      Independent notes on reliable agentic systems, verification, and human oversight — in software
+      engineering and clinical AI.
     </>
   ),
   interests: [
-    "Agentic AI in Healthcare",
-    "LLM Orchestration & Automation",
-    "Human-in-the-Loop Systems",
-    "AI/ML Ops",
+    "Reliable Agentic Systems",
+    "Software Verification & Testing",
+    "Evaluation of LLM Agents",
+    "Human Oversight in Clinical AI",
   ],
-  // Add published papers here: { title, venue, year, link? }
+  // Peer-reviewed publications only: { title, venue, year, link? }
   publications: [],
   writing: [],
 };

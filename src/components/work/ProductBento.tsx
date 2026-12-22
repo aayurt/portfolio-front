@@ -32,13 +32,14 @@ const BENTO_ITEMS: BentoItem[] = [
     id: "hermes",
     category: ["all", "agents"],
     spanDesktop: "span2",
-    title: "Hermes Agent CLI & Execution Engine",
-    badge: "AI / Multi-Agent",
-    subtitle: "Autonomous multi-agent DAG runner with isolated subagent processes and Docker verification gates",
+    title: "Hermes — Multi-Agent Engineering Workbench",
+    badge: "Agent Tooling",
+    subtitle:
+      "Experimental workbench exploring DAG task planning, Docker-isolated workers, MCP tooling, and test/lint feedback loops.",
     component: <HermesPipeline />,
-    specsLeft: "Scale: 3 Parallel Subagents · < 50ms Dispatch · 0 Drift via AST Gates",
-    specsRight: "Stack: Python · Docker · MCP · Asyncio",
-    footerTagline: "Orchestrating concurrent coding subagents autonomously.",
+    specsLeft: "Design: DAG planning · Docker workers · MCP tools",
+    specsRight: "Stack: TypeScript · Docker · Next.js · Node.js",
+    footerTagline: "Exploring how agents can plan, execute, and verify software changes.",
     caseStudyHref: "/work/hermes",
   },
   {
@@ -47,11 +48,12 @@ const BENTO_ITEMS: BentoItem[] = [
     spanDesktop: "span1",
     title: "Afno Events",
     badge: "Ticketing & Mobile",
-    subtitle: "UK Diaspora event ticketing platform with Flutter app & real-time door scanner",
+    subtitle:
+      "Event ticketing platform for Nepalese diaspora events in Britain, with a Next.js storefront, Flutter app, and live door scanner.",
     component: <AfnoPipeline />,
-    specsLeft: "SLA: 8+ UK Cities · < 0.8s Check-in · 0 Oversells via Atomic Locks",
-    specsRight: "Stack: Next.js 15 · Flutter · Stripe Connect",
-    footerTagline: "High-throughput ticketing & promoter studio.",
+    specsLeft: "Build: Next.js web · Flutter app · Stripe checkout",
+    specsRight: "Stack: Next.js 15 · Flutter · Payload CMS · Stripe",
+    footerTagline: "Ticketing, organiser tools, and door validation in one platform.",
     caseStudyHref: "/work/afno-events",
     liveUrl: "https://afnoevents.co.uk",
   },
@@ -59,13 +61,14 @@ const BENTO_ITEMS: BentoItem[] = [
     id: "8848ui",
     category: ["all", "systems", "web"],
     spanDesktop: "span1",
-    title: "8848 UI — Mountain-Inspired Design System",
-    badge: "Open Source / Design System",
-    subtitle: "React 19 component library with OKLCH tokens, Radix primitives, agentic UI patterns, and an MCP server for AI assistants",
+    title: "8848 UI — Mountain-Inspired Component System",
+    badge: "Open Source",
+    subtitle:
+      "React 19 component library with OKLCH tokens, Radix primitives, agentic UI patterns, and an MCP server.",
     component: <EightEightFortyEightPipeline />,
-    specsLeft: "Pkgs: 5 on npm · 40+ Components · MCP Registry",
+    specsLeft: "Scope: 40+ components · 7 npm packages · MCP server",
     specsRight: "Stack: React 19 · Tailwind v4 · Radix UI · TypeScript",
-    footerTagline: "Mountain precision meets agentic interface engineering.",
+    footerTagline: "A component system for dense, agent-aware interfaces.",
     caseStudyHref: "/work/8848-ui",
     liveUrl: "https://8848.aayurtshrestha.com.np",
   },
@@ -74,125 +77,52 @@ const BENTO_ITEMS: BentoItem[] = [
     category: ["all", "systems", "web"],
     spanDesktop: "span1",
     title: "Syasyah Samaj",
-    badge: "Civic Governance / PWA",
-    subtitle: "Civic governance, 10 territorial Ilakas & offline-first accounting for Newar community in Patan",
+    badge: "Community Finance / Offline-First",
+    subtitle:
+      "Multi-tenant billing and accounting for Syasyah Samaj's Ilaka books, with an offline-first React SPA, a Tauri desktop client, and a public community portal.",
     component: <SyasyahPipeline />,
-    specsLeft: "Civic: 10 Ilakas · Sub-second Local Sync · Zero Data Loss Engine",
-    specsRight: "Stack: React 19 · IndexedDB · Payload CMS 3",
-    footerTagline: "Zero-network street collection & cultural calendar.",
+    specsLeft: "Finance: 10 Ilaka books · IndexedDB + SQLite · Trilingual",
+    specsRight: "Stack: React 19 · Tauri · Payload CMS 3",
+    footerTagline: "Community accounting that keeps working without a network.",
     caseStudyHref: "/work/syasyah-samaj",
     liveUrl: "https://syasyahsamaj.com",
+  },
+  {
+    id: "astro",
+    category: ["all", "agents", "web"],
+    spanDesktop: "span1",
+    title: "Astro Guru",
+    badge: "Vedic Astrology",
+    subtitle:
+      "Vedic astrology app with sidereal chart calculations and an LLM chart Q&A interface.",
+    component: <AstroPipeline />,
+    specsLeft: "Scope: 12 houses · sidereal calculations · LLM interface",
+    specsRight: "Stack: React 19 · Vite · Swiss Ephemeris · Prisma",
+    footerTagline: "A personal project combining astrology calculations with an LLM interface.",
+    caseStudyHref: "/work/astro-guru",
+    liveUrl: "https://astro.ratosuryaonline.com",
   },
   {
     id: "nepse",
     category: ["all", "agents", "web"],
     spanDesktop: "span2",
-    title: "Nepse Pro — Market Scraper, Quantitative ETL & AI Signals",
-    badge: "Fintech / Quantitative AI",
-    subtitle: "Automated n8n floor-sheet scraping, timeseries indicator ETL (EMA/MACD/RSI), and Gemini + Ollama signal synthesis",
+    title: "Nepse Pro — NEPSE Market Data & Analysis Platform",
+    badge: "Market Data",
+    subtitle:
+      "Live quotes, floor-sheet sync, technical charts, and Gemini-assisted signals. Educational project, not investment advice.",
     component: <NepsePipeline />,
-    specsLeft: "ETL: 250+ Equities · Daily Timeseries Ingestion · 91.4% Signal Accuracy",
-    specsRight: "Stack: n8n · Gemini API · Ollama · React 19",
-    footerTagline: "Institutional-grade market intelligence terminal.",
+    specsLeft: "Pipeline: 2-min floor-sheet sync · WebSocket streaming · Gemini signals",
+    specsRight: "Stack: Python · Node.js · PostgreSQL · Redis · Next.js",
+    footerTagline: "Market data tooling with explicit “not investment advice” framing.",
     caseStudyHref: "/work/nepse-analyser",
     liveUrl: "https://nepse.ratosuryaonline.com",
-  },
-  {
-    id: "astro",
-    category: ["all", "agents"],
-    spanDesktop: "span1",
-    title: "Astro Guru",
-    badge: "Vedic Astrolabe",
-    subtitle: "Personalized Vedic ephemeris calculations and interactive AI chart reasoning",
-    component: <AstroPipeline />,
-    specsLeft: "Math: 12 Sidereal Houses · Swiss Ephemeris · Sub-Arcminute Accuracy",
-    specsRight: "Stack: Next.js · Astrolabe · LLM Engine",
-    footerTagline: "Mathematical celestial coordinates & cosmic guide.",
-    caseStudyHref: "/work/astro-guru",
-    liveUrl: "https://astro.ratosuryaonline.com",
-  },
-  
-  {
-    id: "research",
-    category: ["all", "systems"],
-    spanDesktop: "span2",
-    title: "Research & Systems Foundations",
-    badge: "Systems & PhD Track",
-    subtitle: "Core areas of technical inquiry, formal verification, and engineering philosophy",
-    component: (
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: "10px",
-          padding: "14px",
-          background: "var(--neutral-background-weak, rgba(128,128,128,0.04))",
-          borderRadius: "12px",
-          border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.15))",
-        }}
-      >
-        <div
-          style={{
-            border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
-            padding: "10px",
-            borderRadius: "8px",
-            background: "var(--neutral-background-medium, rgba(128,128,128,0.06))",
-          }}
-        >
-          <div style={{ fontWeight: 700, fontSize: "12px", color: "var(--neutral-on-background-strong)" }}>
-            ⚡ Deterministic Evaluation
-          </div>
-          <div style={{ fontSize: "11px", color: "var(--neutral-on-background-weak)", marginTop: "4px", lineHeight: 1.4 }}>
-            Evaluating autonomous agent code diffs via AST verification gates and isolated Docker runtimes.
-          </div>
-        </div>
-
-        <div
-          style={{
-            border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
-            padding: "10px",
-            borderRadius: "8px",
-            background: "var(--neutral-background-medium, rgba(128,128,128,0.06))",
-          }}
-        >
-          <div style={{ fontWeight: 700, fontSize: "12px", color: "var(--neutral-on-background-strong)" }}>
-            🔄 Offline State Machines
-          </div>
-          <div style={{ fontSize: "11px", color: "var(--neutral-on-background-weak)", marginTop: "4px", lineHeight: 1.4 }}>
-            IndexedDB cache-first local synchronization and optimistic voucher reconciliation without network connectivity.
-          </div>
-        </div>
-
-        <div
-          style={{
-            border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
-            padding: "10px",
-            borderRadius: "8px",
-            background: "var(--neutral-background-medium, rgba(128,128,128,0.06))",
-          }}
-        >
-          <div style={{ fontWeight: 700, fontSize: "12px", color: "var(--neutral-on-background-strong)" }}>
-            🚀 High-Throughput Web
-          </div>
-          <div style={{ fontSize: "11px", color: "var(--neutral-on-background-weak)", marginTop: "4px", lineHeight: 1.4 }}>
-            Next.js 15 standalone deployments, edge reverse proxies, and sub-second transaction validation.
-          </div>
-        </div>
-      </div>
-    ),
-    specsLeft: "Inquiry: AST Gates · Offline Engines · Edge SSR",
-    specsRight: "Focus: Kathmandu (UTC+5:45) · Open to Work",
-    footerTagline: "Bridging academic rigor with high-performance production systems.",
-    caseStudyHref: "/about",
   },
 ];
 
 export function ProductBento() {
   const [activeCategory, setActiveCategory] = useState<Category>("all");
 
-  const filteredItems = BENTO_ITEMS.filter((item) =>
-    item.category.includes(activeCategory)
-  );
+  const filteredItems = BENTO_ITEMS.filter((item) => item.category.includes(activeCategory));
 
   return (
     <div className={styles.container}>
@@ -208,19 +138,19 @@ export function ProductBento() {
           className={`${styles.filterPill} ${activeCategory === "agents" ? styles.active : ""}`}
           onClick={() => setActiveCategory("agents")}
         >
-          🤖 Agents & AI
+          AI & Data
         </button>
         <button
           className={`${styles.filterPill} ${activeCategory === "systems" ? styles.active : ""}`}
           onClick={() => setActiveCategory("systems")}
         >
-          ⚡ Offline & Systems
+          Offline & Systems
         </button>
         <button
           className={`${styles.filterPill} ${activeCategory === "web" ? styles.active : ""}`}
           onClick={() => setActiveCategory("web")}
         >
-          🌐 Web & Mobile
+          Web & Mobile
         </button>
       </div>
 
@@ -252,7 +182,9 @@ export function ProductBento() {
               {/* Specifications Strip */}
               <div className={styles.specsBar}>
                 <span style={{ color: "var(--neutral-on-background-weak)" }}>{item.specsLeft}</span>
-                <span style={{ fontWeight: 600, color: "var(--neutral-on-background-strong)" }}>{item.specsRight}</span>
+                <span style={{ fontWeight: 600, color: "var(--neutral-on-background-strong)" }}>
+                  {item.specsRight}
+                </span>
               </div>
 
               {/* Card Footer */}
@@ -274,7 +206,7 @@ export function ProductBento() {
                   )}
                   {item.caseStudyHref && (
                     <Link href={item.caseStudyHref} className={styles.actionLinkBrand}>
-                      Inspect Architecture →
+                      Read case study →
                     </Link>
                   )}
                 </div>

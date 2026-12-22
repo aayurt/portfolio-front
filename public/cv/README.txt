@@ -1,14 +1,21 @@
-Resume / CV
+CV / Academic profile
 
-The Resume buttons (header, homepage hero, About page) are hidden by
-default and appear only when a CV is available:
+Navigation
+- The header "CV" link goes to /academic, the on-site academic profile
+  (research direction, notes, education, experience, systems, skills).
+- If no CV PDF is configured, /academic shows "CV available on request"
+  with a mailto link.
 
+Adding a CV PDF
 1. PREFERRED — upload in the Payload admin:
    - Payload admin → Media → Create new → upload your PDF
    - Payload admin → Tenants → your tenant → CV field → select the PDF
-   The buttons then link to the Payload media file route, e.g.
+   /academic then shows "Download CV (PDF)" linking to the Payload media
+   file route, e.g.
    https://aayurtshrestha.com.np/admin/api/media/file/<filename>
 
 2. OPTIONAL static fallback — set person.resume in
    src/resources/content.tsx to a path (e.g. "/cv/Aayurt-Shrestha-CV.pdf")
-   and place the file in public/. The buttons link to that path.
+   and place the PDF in public/.
+
+No PDF ships with this repo; the fallback is only used if configured.

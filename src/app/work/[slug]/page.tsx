@@ -1,4 +1,5 @@
-import { RichText, ScrollToHash } from "@/components";
+import { RichText } from "@/components/RichText";
+import { ScrollToHash } from "@/components/ScrollToHash";
 import { AfnoPipeline } from "@/components/pipeline/AfnoPipeline";
 import { AstroPipeline } from "@/components/pipeline/AstroPipeline";
 import { EightEightFortyEightPipeline } from "@/components/pipeline/EightEightFortyEightPipeline";
@@ -21,9 +22,9 @@ import {
   Schema,
   SmartLink,
   Tag,
-  Text
+  Text,
 } from "@once-ui-system/core";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -53,7 +54,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.description || "",
     baseURL: baseURL,
-    image: imageUrl || `/api/og/generate?title=${project.title}`,
+    image: imageUrl || "/images/og/preview.png",
     path: `${work.path}/${project.slug}`,
   });
 }
@@ -79,23 +80,17 @@ export default async function Project({
   }
 
   const imageUrl = project.images?.[0] ? getImageUrl(project.images[0]) : null;
-  const relatedProjects = allProjects
-    .filter((p) => p.slug !== project.slug)
-    .slice(0, 2);
+  const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   return (
     <Column as="section" maxWidth="m" horizontal="center" gap="l">
       <Schema
-        as="blogPosting"
+        as="webPage"
         baseURL={baseURL}
         path={`${work.path}/${project.slug}`}
         title={project.title}
         description={project.description || ""}
-        datePublished={project.createdAt}
-        dateModified={project.updatedAt}
-        image={
-          imageUrl || `/api/og/generate?title=${encodeURIComponent(project.title)}`
-        }
+        image={imageUrl || "/images/og/preview.png"}
         author={{
           name: tenant?.name || person.name,
           url: `${baseURL}${about.path}`,
@@ -108,8 +103,11 @@ export default async function Project({
         </SmartLink>
         {project.timeframe && (
           <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-            {!isNaN(Date.parse(project.timeframe))
-              ? new Date(project.timeframe).toLocaleString("en-us", { month: "long", year: "numeric" })
+            {!Number.isNaN(Date.parse(project.timeframe))
+              ? new Date(project.timeframe).toLocaleString("en-us", {
+                  month: "long",
+                  year: "numeric",
+                })
               : project.timeframe}
           </Text>
         )}
@@ -171,21 +169,30 @@ export default async function Project({
           )}
         </Row>
       )}
-      {/* Interactive System Pipeline / Simulator Showcase */}
+      {/* Illustrative interactive pipeline walkthroughs */}
       {project.slug === "hermes" && (
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
             <Heading as="h2" variant="heading-strong-l">
-              System Architecture & Agentic DAG Simulation
+              System Architecture &amp; Agentic DAG Walkthrough
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Live Interactive Simulator</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Interactive multi-agent execution pipeline. Click nodes to inspect runtime responsibilities, or trigger simulation to observe parallel worker dispatch and verification self-healing loops.
+            An illustrative walkthrough of the multi-agent execution pipeline. Click nodes to
+            inspect intended responsibilities, or run the simulated dispatch to see how parallel
+            workers and verification retries are represented. This is a schematic demo, not a live
+            run.
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <HermesPipeline />
           </div>
         </Column>
@@ -195,16 +202,24 @@ export default async function Project({
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
             <Heading as="h2" variant="heading-strong-l">
-              Multi-Platform Ecosystem & Real-Time Ticketing Pipeline
+              Multi-Platform Ticketing &amp; Door Check-In Walkthrough
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Interactive Ticketing & Gate Simulator</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Explore the end-to-end event lifecycle across Next.js 15 web discovery, Flutter mobile app, Stripe multi-tier checkout, HMAC QR issuance, and sub-second organizer door validation.
+            An illustrative walkthrough of the event lifecycle: Next.js 15 web discovery, the
+            Flutter mobile app, Stripe multi-tier checkout, QR tickets, organiser dashboards, and
+            the door scanner. The demo is schematic, not live event data.
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <AfnoPipeline />
           </div>
         </Column>
@@ -214,16 +229,24 @@ export default async function Project({
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
             <Heading as="h2" variant="heading-strong-l">
-              Civic Governance, 10 Ilakas & Offline-First Accounting
+              Community Billing, 10 Ilaka Books &amp; Offline-First Accounting
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Civic & Systems Architecture</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Inspect the 10 territorial Ilakas across Patan/Yala, community welfare & Guthi records, and the client-side IndexedDB caching layer with trilingual localization.
+            An illustrative walkthrough of the ten Ilaka books, double-entry vouchers, IndexedDB
+            outbox sync, and multilingual accounting UI. The demo is schematic, not live community
+            records.
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <SyasyahPipeline />
           </div>
         </Column>
@@ -233,16 +256,35 @@ export default async function Project({
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
             <Heading as="h2" variant="heading-strong-l">
-              Vedic Ephemeris & LLM Reasoning Simulator
+              Vedic Ephemeris &amp; LLM Chart Reasoning
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Interactive Query Simulator</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Explore the dynamic celestial calculation engine, house aspect mapping, and LLM astrological reasoning prompt pipeline. Live web app: <a href="https://astro.ratosuryaonline.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-on-background-strong, #a855f7)", textDecoration: "underline" }}>astro.ratosuryaonline.com</a>
+            An illustrative walkthrough of the Vedic astrology app: sidereal chart calculations,
+            house mapping, and the LLM chart Q&amp;A flow. The sample Q&amp;A is not a real chart
+            reading, and this is a personal project, not astronomy research. Live web app:{" "}
+            <a
+              href="https://astro.ratosuryaonline.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--brand-on-background-strong, #a855f7)",
+                textDecoration: "underline",
+              }}
+            >
+              astro.ratosuryaonline.com
+            </a>
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <AstroPipeline />
           </div>
         </Column>
@@ -252,16 +294,37 @@ export default async function Project({
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
             <Heading as="h2" variant="heading-strong-l">
-              Nepse Pro Quantitative Pipeline & Financial AI
+              Nepse Pro Market Data &amp; AI Pipeline
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Automated Ingestion & Signals</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Inspect the autonomous n8n floor-sheet scraper, technical indicator computation (EMA/MACD/RSI), and multi-model financial AI engine. Live platform: <a href="https://nepse.ratosuryaonline.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-on-background-strong, #10b981)", textDecoration: "underline" }}>nepse.ratosuryaonline.com</a>
+            An illustrative walkthrough of the market-data path: Python ingestion and two-minute
+            floor-sheet sync, PostgreSQL and Redis storage with WebSocket streaming, technical
+            analysis and Gemini-assisted signals, and the Next.js public site and React admin. This
+            is a schematic demo, not live market data; the project is educational and not investment
+            advice. Live platform:{" "}
+            <a
+              href="https://nepse.ratosuryaonline.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--brand-on-background-strong, #10b981)",
+                textDecoration: "underline",
+              }}
+            >
+              nepse.ratosuryaonline.com
+            </a>
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <NepsePipeline />
           </div>
         </Column>
@@ -274,13 +337,29 @@ export default async function Project({
               8848 UI — Mountain-Inspired Design System
             </Heading>
             <Tag variant="brand" radius="m">
-              <Text variant="label-strong-s">Open Source / React 19</Text>
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
             </Tag>
           </Row>
           <Text variant="body-default-m" onBackground="neutral-weak">
-            Inspect the design system pipeline: OKLCH token groups (Color / Elevation / Type / Radii), package selector (react/core/mcp), component specs, and the live npm registry. Source: <a href="https://github.com/aayurt/8848-ui" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6", textDecoration: "underline" }}>github.com/aayurt/8848-ui</a>
+            An illustrative walkthrough of the open-source design system: OKLCH token groups (Color
+            / Elevation / Type / Radii), package details for all seven packages, a component
+            browser, and install commands. Source:{" "}
+            <a
+              href="https://github.com/aayurt/8848-ui"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#3b82f6", textDecoration: "underline" }}
+            >
+              github.com/aayurt/8848-ui
+            </a>
           </Text>
-          <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))" }}>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
             <EightEightFortyEightPipeline />
           </div>
         </Column>
@@ -298,7 +377,13 @@ export default async function Project({
           style={{ borderRadius: "12px", background: "rgba(128, 128, 128, 0.08)" }}
         >
           <Grid
-            columns={String(project.metrics.length > 3 ? 4 : project.metrics.length) as "1" | "2" | "3" | "4"}
+            columns={
+              String(project.metrics.length > 3 ? 4 : project.metrics.length) as
+                | "1"
+                | "2"
+                | "3"
+                | "4"
+            }
             s={{ columns: 1 }}
             fillWidth
             gap="24"
@@ -350,7 +435,7 @@ export default async function Project({
       {project.benefits && project.benefits.length > 0 && (
         <Column fillWidth marginTop="32">
           <Heading as="h2" variant="heading-strong-xl" marginBottom="16">
-            Impact
+            Design notes
           </Heading>
           <List as="ul">
             {project.benefits.map((b) => (
@@ -367,10 +452,16 @@ export default async function Project({
         <Column fillWidth gap="24" horizontal="center" marginTop="48">
           <Line maxWidth="40" />
           <Heading as="h2" id="related-projects" variant="heading-strong-xl" marginBottom="8">
-            Explore More Architecture
+            More systems
           </Heading>
-          <Text variant="body-default-s" onBackground="neutral-weak" marginBottom="16" align="center">
-            Production systems across agentic workflows, fintech pipelines, and civic engines.
+          <Text
+            variant="body-default-s"
+            onBackground="neutral-weak"
+            marginBottom="16"
+            align="center"
+          >
+            Selected systems across ticketing, community accounting, market data, agent tooling, and
+            more.
           </Text>
           <Grid columns="2" s={{ columns: 1 }} fillWidth gap="20">
             {relatedProjects.map((item) => (

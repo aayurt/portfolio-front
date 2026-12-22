@@ -1,7 +1,9 @@
-import { RichText, ScrollToHash } from "@/components";
+import { RichText } from "@/components/RichText";
+import { ScrollToHash } from "@/components/ScrollToHash";
 import { ShareSection } from "@/components/blog/ShareSection";
 import { about, baseURL, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
+import { getNoteKind, isResearchNote } from "@/utils/noteKind";
 import { getImageUrl, getPostBySlug, getPosts, getTenantBySlug } from "@/utils/payload";
 import Link from "next/link";
 import {
@@ -17,9 +19,9 @@ import {
   Row,
   Schema,
   SmartLink,
-  Text
+  Text,
 } from "@once-ui-system/core";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -49,7 +51,7 @@ export async function generateMetadata({
     title: post.meta?.title || post.title,
     description: post.meta?.description || "",
     baseURL: baseURL,
-    image: imageUrl || `/api/og/generate?title=${post.title}`,
+    image: imageUrl || "/images/og/preview.png",
     path: `${blog.path}/${post.slug}`,
   });
 }
@@ -87,10 +89,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             description={post.meta?.description || ""}
             datePublished={post.publishedAt || ""}
             dateModified={post.updatedAt}
-            image={
-              imageUrl ||
-              `/api/og/generate?title=${encodeURIComponent(post.title)}`
-            }
+            image={imageUrl || "/images/og/preview.png"}
             author={{
               name: tenant?.name || person.name,
               url: `${baseURL}${about.path}`,
@@ -101,6 +100,10 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <SmartLink href="/blog">
               <Text variant="label-strong-m">Blog</Text>
             </SmartLink>
+            <Text variant="label-default-s" onBackground="neutral-strong">
+              {getNoteKind(post.slug)} · self-published
+              {isResearchNote(post.slug) ? " · not peer-reviewed" : ""}
+            </Text>
             <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
               {post.publishedAt && formatDate(post.publishedAt)}
             </Text>
@@ -108,7 +111,11 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           </Column>
           <Row marginBottom="32" horizontal="center">
             <Row gap="16" vertical="center">
-              <Avatar size="s" src={getImageUrl(tenant?.avatar) || person.avatar} />
+              <Avatar
+                size="s"
+                src={getImageUrl(tenant?.avatar) || person.avatar}
+                aria-hidden="true"
+              />
               <Text variant="label-default-m" onBackground="brand-weak">
                 {tenant?.name || person.name}
               </Text>
@@ -131,26 +138,33 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <RichText content={post.content} />
           </Column>
 
-          <ShareSection
-            title={post.title}
-            url={`${baseURL}${blog.path}/${post.slug}`}
-          />
+          <ShareSection title={post.title} url={`${baseURL}${blog.path}/${post.slug}`} />
 
           {otherPosts.length > 0 && (
             <Column fillWidth gap="24" horizontal="center" marginTop="48">
               <Line maxWidth="40" />
               <Heading as="h2" id="recent-posts" variant="heading-strong-xl" marginBottom="8">
-                Recent Dispatches
+                More notes
               </Heading>
-              <Text variant="body-default-s" onBackground="neutral-weak" marginBottom="16" align="center">
-                Continued inquiry in distributed systems, offline architecture, and agentic AI.
+              <Text
+                variant="body-default-s"
+                onBackground="neutral-weak"
+                marginBottom="16"
+                align="center"
+              >
+                More self-published notes on agent reliability, distributed systems, and applied AI.
               </Text>
               <Grid columns="2" s={{ columns: 1 }} fillWidth gap="16">
                 {otherPosts.map((relatedPost) => (
                   <Link
                     key={relatedPost.slug}
                     href={`/blog/${relatedPost.slug}`}
-                    style={{ textDecoration: "none", color: "inherit", display: "flex", width: "100%" }}
+                    style={{
+                      textDecoration: "none",
+                      color: "inherit",
+                      display: "flex",
+                      width: "100%",
+                    }}
                   >
                     <Column
                       fillWidth
@@ -167,13 +181,12 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
                         <Text
                           variant="label-default-xs"
                           onBackground="brand-strong"
-                          style={{ fontFamily: "var(--font-mono, monospace)", textTransform: "uppercase" }}
+                          style={{
+                            fontFamily: "var(--font-mono, monospace)",
+                            textTransform: "uppercase",
+                          }}
                         >
-                          {relatedPost.slug?.includes("clinic") || relatedPost.slug?.includes("nepse")
-                            ? "Doctoral AI & FinTech"
-                            : relatedPost.slug?.includes("language") || relatedPost.slug?.includes("capacitor")
-                            ? "Systems Architecture"
-                            : "Infrastructure"}
+                          {getNoteKind(relatedPost.slug)}
                         </Text>
                         <Text variant="label-default-xs" onBackground="neutral-weak">
                           {relatedPost.publishedAt ? formatDate(relatedPost.publishedAt) : ""}
@@ -196,9 +209,13 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
                           {relatedPost.meta.description}
                         </Text>
                       )}
-                      <Row vertical="center" gap="8" style={{ marginTop: "auto", paddingTop: "12px" }}>
+                      <Row
+                        vertical="center"
+                        gap="8"
+                        style={{ marginTop: "auto", paddingTop: "12px" }}
+                      >
                         <Text variant="label-strong-s" onBackground="neutral-strong">
-                          Read Dispatch →
+                          Read note →
                         </Text>
                       </Row>
                     </Column>
@@ -209,14 +226,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           )}
           <ScrollToHash />
         </Column>
-        <Column
-          maxWidth={12}
-          fitHeight
-          position="sticky"
-          top="80"
-          gap="16"
-          m={{ hide: true }}
-        >
+        <Column maxWidth={12} fitHeight position="sticky" top="80" gap="16" m={{ hide: true }}>
           <HeadingNav fitHeight />
         </Column>
       </Flex>

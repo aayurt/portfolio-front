@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
-  output: 'standalone',
+  output: "standalone",
   outputFileTracingRoot: __dirname,
   images: {
     unoptimized: true,
@@ -24,6 +24,25 @@ const nextConfig = {
   sassOptions: {
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/publications",
+        destination: "/research",
+        permanent: true,
+      },
+      {
+        source: "/research/autonomy-in-the-clinic",
+        destination: "/blog/autonomy-in-the-clinic-the-research-frontier-of-agentic-ai",
+        permanent: true,
+      },
+      {
+        source: "/work/research-reliable-agentic-se",
+        destination: "/blog/reliable-agentic-software-engineering",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

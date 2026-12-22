@@ -2,7 +2,7 @@
 
 Public Next.js 16 site at https://aayurtshrestha.com.np. Data comes from
 Payload (`portfolio-admin`); this app also serves its own `/api/*` routes
-(search, track, publications, password gate).
+(search, tracking/export, and the password gate).
 
 Binding decisions live in `docs/adr/`; this document states the standing
 rules any change must respect.
@@ -24,6 +24,11 @@ rules any change must respect.
    `app → components → foundation`; `validate_architecture` fails on
    outward imports. Foundation (`lib/resources/utils/types`) never
    imports `app` or `components`.
+6. **Research notes are not publications.** `/research` and `/academic`
+   present self-published notes from Payload posts, not peer-reviewed
+   papers. The legacy `/publications` page, `Publications` component,
+   and `/api/publications` route were removed; the CMS
+   `is_publication` field remains an internal content flag.
 
 ## Layering
 
