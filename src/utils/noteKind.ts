@@ -1,7 +1,7 @@
 /**
  * The two CMS entries that are independent research notes rather than
  * engineering write-ups. Keep this list in sync with the notes linked from
- * /research.
+ * /research and /academic.
  */
 export const RESEARCH_NOTE_SLUGS = [
   "autonomy-in-the-clinic-the-research-frontier-of-agentic-ai",

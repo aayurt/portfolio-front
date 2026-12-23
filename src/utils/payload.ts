@@ -115,7 +115,6 @@ const EIGHT_EIGHT_FORTY_EIGHT_PROJECT: Project = {
   ],
   links: {
     liveUrl: "https://8848.aayurtshrestha.com.np",
-    repoUrl: "https://github.com/aayurt/8848-ui",
   } as Project["links"],
   content: {
     root: {
@@ -743,7 +742,7 @@ export function getTenant(tenant: number | Tenant | null | undefined): Tenant | 
 export async function getTenantBySlug(): Promise<Tenant | null> {
   try {
     const res = await fetch(`${PAYLOAD_API_URL}/tenants/by-slug/${await getSlug()}`, {
-      next: { revalidate: 60 }, // Keep CMS copy changes visible within a minute
+      next: { revalidate: 3600 }, // Cache tenant data for 1 hour
     });
 
     if (!res.ok) {

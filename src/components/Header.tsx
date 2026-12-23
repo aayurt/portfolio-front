@@ -1,18 +1,50 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-import { Fade, Flex, Line, Row, SmartLink, ToggleButton } from "@once-ui-system/core";
+import { Button, Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { display, person, routes, work } from "@/resources";
+import { about, blog, display, person, routes, work } from "@/resources";
 import { Tenant } from "../../payload-types";
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
 
+type TimeDisplayProps = {
+  timeZone: string;
+  locale?: string; // Optionally allow locale, defaulting to 'en-GB'
+};
+
+const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
+  const [currentTime, setCurrentTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const options: Intl.DateTimeFormatOptions = {
+        timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      };
+      const timeString = new Intl.DateTimeFormat(locale, options).format(now);
+      setCurrentTime(timeString);
+    };
+
+    updateTime();
+    const intervalId = setInterval(updateTime, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [timeZone, locale]);
+
+  return <>{currentTime}</>;
+};
+
+export default TimeDisplay;
+
 export const Header = ({ tenant }: { tenant: Tenant | null }) => {
   const pathname = usePathname() ?? "";
-  const name = tenant?.name || person.name;
-  const email = tenant?.contactInfo?.email || tenant?.email || person.email;
 
   return (
     <>
@@ -41,19 +73,11 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
           position: "fixed",
         }}
       >
-        <Row
-          className={styles.sideStart}
-          flex={1}
-          vertical="center"
-          textVariant="body-default-s"
-        >
-          <SmartLink href="/" aria-label={`${name} — home`} className={styles.brand}>
-            {name}
-          </SmartLink>
+        <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
+          {display.location && <Row s={{ hide: true }}>{person.location}</Row>}
         </Row>
-        <Row className={styles.navWrap} horizontal="center">
+        <Row fillWidth horizontal="center">
           <Row
-            className={styles.pill}
             background="page"
             border="neutral-alpha-weak"
             radius="m-4"
@@ -62,41 +86,111 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
             horizontal="center"
             zIndex={1}
           >
-            <Row
-              as="nav"
-              className={styles.nav}
-              aria-label="Primary"
-              gap="4"
-              vertical="center"
-              textVariant="body-default-s"
-              suppressHydrationWarning
-            >
-              <Row hide s={{ hide: false }}>
+            <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
+              {routes["/"] && (
                 <ToggleButton
                   prefixIcon="home"
                   href="/"
                   selected={pathname === "/"}
                   aria-label="Home"
                 />
-              </Row>
+              )}
+              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              {routes["/about"] && (
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="person"
+                      href="/about"
+                      label={about.label}
+                      selected={pathname === "/about"}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="person"
+                      href="/about"
+                      selected={pathname === "/about"}
+                    />
+                  </Row>
+                </>
+              )}
               {routes["/work"] && (
-                <ToggleButton
-                  href="/work"
-                  label={work.label}
-                  selected={pathname.startsWith("/work")}
-                />
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="grid"
+                      href="/work"
+                      label={work.label}
+                      selected={pathname.startsWith("/work")}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="grid"
+                      href="/work"
+                      selected={pathname.startsWith("/work")}
+                    />
+                  </Row>
+                </>
+              )}
+              {routes["/blog"] && (
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="book"
+                      href="/blog"
+                      label={blog.label}
+                      selected={pathname.startsWith("/blog")}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="book"
+                      href="/blog"
+                      selected={pathname.startsWith("/blog")}
+                    />
+                  </Row>
+                </>
               )}
               {routes["/research"] && (
-                <ToggleButton
-                  href="/research"
-                  label="Research"
-                  selected={pathname.startsWith("/research")}
-                />
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="document"
+                      href="/research"
+                      label="Research"
+                      selected={pathname.startsWith("/research")}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="document"
+                      href="/research"
+                      selected={pathname.startsWith("/research")}
+                    />
+                  </Row>
+                </>
               )}
-              {routes["/cv"] && (
-                <ToggleButton href="/cv" label="CV" selected={pathname.startsWith("/cv")} />
+              {routes["/gallery"] && (
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="gallery"
+                      href="/gallery"
+                      label={"Gallery"}
+                      selected={pathname.startsWith("/gallery")}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="gallery"
+                      href="/gallery"
+                      selected={pathname.startsWith("/gallery")}
+                    />
+                  </Row>
+                </>
               )}
-              <ToggleButton href={`mailto:${email}`} label="Email" />
               {display.themeSwitcher && (
                 <>
                   <Line background="neutral-alpha-medium" vert maxHeight="24" />
@@ -106,7 +200,35 @@ export const Header = ({ tenant }: { tenant: Tenant | null }) => {
             </Row>
           </Row>
         </Row>
-        <Flex className={styles.sideEnd} flex={1} horizontal="end" vertical="center" />
+        <Flex fillWidth horizontal="end" vertical="center">
+          <Flex
+            paddingRight="12"
+            horizontal="end"
+            vertical="center"
+            textVariant="body-default-s"
+            gap="20"
+          >
+            <Button
+              onClick={() => window.dispatchEvent(new Event("open-search"))}
+              prefixIcon="search"
+              label="Search"
+              size="s"
+              variant="secondary"
+            />
+            {routes["/academic"] && (
+              <Button
+                href="/academic"
+                prefixIcon="document"
+                label="CV"
+                size="s"
+                variant="secondary"
+              />
+            )}
+            <Flex s={{ hide: true }}>
+              {display.time && <TimeDisplay timeZone={tenant?.location || person.location} />}
+            </Flex>
+          </Flex>
+        </Flex>
       </Row>
     </>
   );

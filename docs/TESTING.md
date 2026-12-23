@@ -18,16 +18,9 @@ pnpm lint          # next lint — must pass
 pnpm build         # next build (standalone) — must pass
 # manual smoke (admin owns 3000; run the front on 3002):
 pnpm start -p 3002 &
-for path in / /work /research /cv /blog; do
-  curl -s -o /dev/null -w "$path %{http_code}\n" "http://localhost:3002$path"
-done
-curl -s -o /dev/null -w "/about %{http_code} -> %{redirect_url}\n" "http://localhost:3002/about"
-curl -s -o /dev/null -w "/academic %{http_code} -> %{redirect_url}\n" "http://localhost:3002/academic"
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3002/
 curl -s "http://localhost:3002/api/search?q=test" | head -c 500
 ```
-
-Also check `/` at 1440×900 and 390×844 for console errors and horizontal
-overflow, and confirm the primary nav links resolve on mobile.
 
 ## Coverage
 

@@ -1,138 +1,260 @@
-import type { Metadata } from "next";
+import {
+  Mailchimp,
+  ProductBento,
+  RecruiterDossier,
+  ResearchFeed,
+  SolutionsRails,
+} from "@/components";
+import PatienceImage from "@/components/patienceImage";
+import { baseURL, home, person, research, routes } from "@/resources";
+import { getImageUrl, getPosts, getTenantBySlug } from "@/utils/payload";
+import {
+  Avatar,
+  Button,
+  Column,
+  Heading,
+  Meta,
+  RevealFx,
+  Row,
+  Schema,
+  Tag,
+  Text,
+} from "@once-ui-system/core";
 
-import { ResearchFeed } from "@/components/blog/ResearchFeed";
-import { SelectedWork } from "@/components/work/SelectedWork";
-import { availability, baseURL, home, person } from "@/resources";
-import { isResearchNote } from "@/utils/noteKind";
-import { getImageUrl, getPosts, getProjects, getTenantBySlug } from "@/utils/payload";
-import { Button, Column, Meta, Schema } from "@once-ui-system/core";
-import styles from "./home.module.scss";
-
-const titleSuffix = "Software Engineer";
-
-function byNewest<T extends { publishedAt?: string | null; createdAt?: string | null }>(
-  a: T,
-  b: T,
-): number {
-  return (
-    new Date(b.publishedAt || b.createdAt || 0).getTime() -
-    new Date(a.publishedAt || a.createdAt || 0).getTime()
-  );
-}
-
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata() {
   const data = await getTenantBySlug();
-  const name = data?.name || person.name;
 
   return Meta.generate({
-    title: `${name} — ${titleSuffix}`,
+    title: data?.name ? `${data.name} — Software Engineer & Applied AI` : home.title,
     description: data?.intro?.introDescription || home.description,
-    baseURL,
+    baseURL: baseURL,
     path: "/",
     image: getImageUrl(data?.avatar) || home.image,
   });
 }
 
 export default async function Home() {
-  const [data, posts, projects] = await Promise.all([
+  const [data, posts] = await Promise.all([
     getTenantBySlug(),
-    getPosts(),
-    getProjects(),
+    getPosts().then((p) =>
+      p.sort(
+        (a, b) => new Date(b.publishedAt || "").getTime() - new Date(a.publishedAt || "").getTime(),
+      ),
+    ),
   ]);
 
-  const name = data?.name || person.name;
-  const email = data?.contactInfo?.email || data?.email || person.email;
-  const avatar = getImageUrl(data?.avatar) || person.avatar;
-  const headline = data?.intro?.intro || home.headline;
-  const supporting = data?.intro?.introDescription || home.subline;
-  const researchNotes = posts.filter((post) => isResearchNote(post.slug)).sort(byNewest).slice(0, 2);
-  const pageTitle = `${name} — ${titleSuffix}`;
+  const cvUrl = data?.cv ? getImageUrl(data.cv) : person.resume;
 
   return (
-    <Column maxWidth="l" fillWidth paddingY="16" horizontal="center">
+    <Column maxWidth="l" gap="xl" paddingY="12" horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
-        path="/"
-        title={pageTitle}
+        path={"/"}
+        title={data?.name || home.title}
         description={data?.intro?.introDescription || home.description}
         image={getImageUrl(data?.avatar) || `${baseURL}${home.image}`}
         author={{
-          name,
-          url: `${baseURL}/cv`,
-          image: avatar,
+          name: data?.name || "User",
+          url: `${baseURL}/about`,
+          image: getImageUrl(data?.avatar) || `${baseURL}${person.avatar}`,
         }}
       />
 
-      <div className={styles.page}>
-        <header className={styles.hero}>
-          <div className={styles.portraitWrap}>
-            <img
-              className={styles.portrait}
-              src={avatar}
-              alt={`Portrait of ${name}`}
-              width={200}
-              height={200}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{name}</p>
-            <h1 className={styles.headline}>{headline}</h1>
-            <p className={styles.lede}>{supporting}</p>
-            <p className={styles.availability}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              <span>{availability}</span>
-            </p>
-            <div className={styles.actions}>
+      {/* Hero Section */}
+      <Column fillWidth horizontal="center" gap="m">
+        <Column maxWidth="s" horizontal="center" align="center">
+          <PatienceImage width="10rem" height="10rem" />
+          <Tag
+            variant="neutral"
+            size="m"
+            style={{
+              display: "inline-block",
+              padding: "4px 12px",
+              borderRadius: 9999,
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              fontFamily: "var(--font-mono, monospace)",
+              background: "rgba(0,180,216,0.12)",
+              border: "1px solid rgba(0,180,216,0.3)",
+              color: "#0891b2",
+              marginTop: "8px",
+              marginBottom: "8px",
+            }}
+          >
+            Software Engineer · Applied AI &amp; Systems
+          </Tag>
+          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="12">
+            <Heading wrap="balance" variant="display-strong-l" align="center">
+              {data?.intro?.intro || "I build things that matter"}
+            </Heading>
+          </RevealFx>
+          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="24">
+            <Text
+              wrap="balance"
+              onBackground="neutral-weak"
+              variant="heading-default-xl"
+              align="center"
+            >
+              {data?.intro?.introDescription ||
+                "Software engineer building reliable AI systems, production platforms, and independent research notes."}
+            </Text>
+          </RevealFx>
+          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
+            <Row gap="12" wrap horizontal="center">
               <Button
-                href={`mailto:${email}`}
-                variant="primary"
+                id="about"
+                data-border="rounded"
+                href={"/about"}
+                variant="secondary"
                 size="m"
-                prefixIcon="email"
-                label="Email"
-              />
-              <Button href="/cv" variant="secondary" size="m" prefixIcon="document" label="CV" />
-            </div>
-          </div>
-        </header>
+                weight="default"
+                arrowIcon
+              >
+                <Row gap="8" vertical="center" paddingRight="4">
+                  <Avatar
+                    marginRight="8"
+                    style={{ marginLeft: "-0.75rem" }}
+                    src={getImageUrl(data?.avatar)}
+                    size="m"
+                    aria-hidden="true"
+                  />
+                  About Me - {data?.name}
+                </Row>
+              </Button>
+              <Button
+                href="/academic"
+                variant="secondary"
+                size="m"
+                weight="default"
+                prefixIcon="document"
+              >
+                Academic CV
+              </Button>
+              {cvUrl && (
+                <Button
+                  href={cvUrl}
+                  variant="secondary"
+                  size="m"
+                  weight="default"
+                  prefixIcon="document"
+                  target="_blank"
+                >
+                  <Row gap="8" vertical="center" paddingRight="4">
+                    Download CV (PDF)
+                  </Row>
+                </Button>
+              )}
+            </Row>
+          </RevealFx>
+        </Column>
 
-        <section className={styles.section} aria-labelledby="selected-work-heading">
-          <div className={styles.sectionHeader}>
-            <h2 id="selected-work-heading" className={styles.sectionTitle}>
-              Selected work
-            </h2>
-          </div>
-          <SelectedWork projects={projects} variant="home" />
-        </section>
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <RecruiterDossier
+            email={data?.contactInfo?.email || data?.email || person.email}
+            githubUrl={
+              (data?.socialMedia as Record<string, string>)?.github || "https://github.com/aayurt"
+            }
+            linkedinUrl={
+              (data?.socialMedia as Record<string, string>)?.linkedin ||
+              "https://www.linkedin.com/in/aayurt-shrestha/"
+            }
+          />
+        </div>
+      </Column>
 
-        {researchNotes.length > 0 && (
-          <section className={styles.section} aria-labelledby="research-notes-heading">
-            <div className={styles.sectionHeader}>
-              <h2 id="research-notes-heading" className={styles.sectionTitle}>
-                Research notes
-              </h2>
-            </div>
-            <ResearchFeed posts={researchNotes} tenant={data} showLabel={false} />
-          </section>
-        )}
+      {/* Products Section with Interactive Bento Grid */}
+      <Column fillWidth gap="l">
+        <Column fillWidth gap="s">
+          <Heading variant="heading-strong-xl" align="center">
+            Selected Systems & Products
+          </Heading>
+          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
+            Agent tooling, event ticketing, offline-first community accounting, market data, and an
+            open-source design system.
+          </Text>
+        </Column>
+        <ProductBento />
+      </Column>
 
-        <section className={styles.section} aria-labelledby="contact-heading">
-          <div className={styles.sectionHeader}>
-            <h2 id="contact-heading" className={styles.sectionTitle}>
-              Contact
-            </h2>
-          </div>
-          <div className={styles.contact}>
-            <p className={styles.contactText}>The fastest way to reach me is email.</p>
-            <a className={styles.emailLink} href={`mailto:${email}`}>
-              {email}
-            </a>
-          </div>
-        </section>
-      </div>
+      {/* Solutions Section — Pattern-to-Architecture Rails */}
+      <Column fillWidth gap="l">
+        <Column fillWidth gap="s">
+          <Heading variant="heading-strong-xl" align="center">
+            Engineering Approach
+          </Heading>
+          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
+            Reusable patterns: multi-tenant platforms, LLM and data pipelines, and offline-first
+            synchronization.
+          </Text>
+        </Column>
+        <SolutionsRails />
+      </Column>
+
+      {/* Research direction */}
+      {research.display && (
+        <Column fillWidth gap="xl">
+          <Column fillWidth gap="s">
+            <Heading variant="heading-strong-xl" align="center">
+              {research.title}
+            </Heading>
+            <Text
+              variant="body-default-m"
+              onBackground="neutral-weak"
+              align="center"
+              wrap="balance"
+            >
+              {research.description}
+            </Text>
+          </Column>
+          <Column fillWidth gap="l" horizontal="center">
+            {research.interests.length > 0 && (
+              <Row gap="8" wrap horizontal="center">
+                {research.interests.map((interest) => (
+                  <Tag key={interest} variant="secondary" size="l">
+                    <Text variant="label-strong-s" onBackground="neutral-weak">
+                      {interest}
+                    </Text>
+                  </Tag>
+                ))}
+              </Row>
+            )}
+            <Row gap="12" wrap horizontal="center" paddingTop="s">
+              <Button href="/academic" variant="secondary" prefixIcon="document">
+                Academic CV
+              </Button>
+              <Button href="/research" variant="secondary">
+                Research notes &amp; agenda
+              </Button>
+            </Row>
+          </Column>
+        </Column>
+      )}
+
+      {/* Notes and writing */}
+      {routes["/blog"] && posts.length > 0 && (
+        <Column fillWidth gap="l">
+          <Column fillWidth gap="s">
+            <Heading variant="heading-strong-xl" align="center">
+              Research Notes &amp; Writing
+            </Heading>
+            <Text
+              variant="body-default-m"
+              onBackground="neutral-weak"
+              align="center"
+              wrap="balance"
+            >
+              Engineering write-ups and exploratory research notes on reliable agentic systems,
+              software verification, and engineering practice. Research notes are self-published and
+              have not been peer reviewed.
+            </Text>
+          </Column>
+          <ResearchFeed posts={posts} tenant={data} />
+        </Column>
+      )}
+
+      <Mailchimp />
     </Column>
   );
 }

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 import { ResearchFeed } from "@/components/blog/ResearchFeed";
-import { baseURL } from "@/resources";
+import { baseURL, person, research as researchConfig } from "@/resources";
 import { isResearchNote } from "@/utils/noteKind";
 import { getPosts, getTenantBySlug } from "@/utils/payload";
-import { Column, Heading, Line, Meta, Text } from "@once-ui-system/core";
+import { Button, Column, Heading, Line, Meta, Row, Tag, Text } from "@once-ui-system/core";
 
 const pageDescription =
-  "Self-published research notes and open questions on reliable agentic systems, software verification, and human oversight.";
+  "Independent research notes and open questions on reliable agentic systems, software verification, and human oversight.";
 
 const researchQuestions = [
   "How can we check agentic software systems when their outputs are non-deterministic and their actions span many tools?",
@@ -29,12 +29,25 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Research() {
   const [tenant, posts] = await Promise.all([getTenantBySlug(), getPosts()]);
   const researchNotes = posts.filter((post) => isResearchNote(post.slug));
+  const email = tenant?.contactInfo?.email || tenant?.email || person.email;
 
   return (
     <Column fillWidth maxWidth="l" horizontal="center" paddingY="48" gap="xl">
       <Column fillWidth horizontal="center" gap="s">
+        <Text
+          variant="label-default-s"
+          onBackground="neutral-weak"
+          style={{
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            fontFamily: "var(--font-mono, monospace)",
+          }}
+          align="center"
+        >
+          Independent Research
+        </Text>
         <Heading variant="display-strong-m" align="center">
-          Research
+          Research Notes &amp; Agenda
         </Heading>
         <Text
           variant="body-default-l"
@@ -67,7 +80,7 @@ export default async function Research() {
       </div>
 
       <Column fillWidth gap="l" horizontal="center">
-        <Heading as="h2" variant="heading-strong-m" align="center">
+        <Heading variant="heading-strong-m" align="center">
           Current questions
         </Heading>
         <ol
@@ -87,11 +100,28 @@ export default async function Research() {
         </ol>
       </Column>
 
+      {researchConfig.interests?.length > 0 && (
+        <Column fillWidth horizontal="center" gap="s">
+          <Heading variant="heading-strong-m" align="center">
+            Interests
+          </Heading>
+          <Row horizontal="center" gap="s" wrap>
+            {researchConfig.interests.map((interest) => (
+              <Tag key={interest} variant="secondary" size="l">
+                <Text variant="label-strong-s" onBackground="neutral-weak">
+                  {interest}
+                </Text>
+              </Tag>
+            ))}
+          </Row>
+        </Column>
+      )}
+
       <Line maxWidth={60} />
 
       <Column fillWidth gap="l" horizontal="center">
         <Column gap="s" horizontal="center">
-          <Heading as="h2" variant="heading-strong-xl" align="center">
+          <Heading variant="heading-strong-xl" align="center">
             Research notes
           </Heading>
           <Text variant="body-default-s" onBackground="neutral-weak" align="center" wrap="balance">
@@ -99,6 +129,31 @@ export default async function Research() {
           </Text>
         </Column>
         <ResearchFeed posts={researchNotes} tenant={tenant} showLabel={false} />
+      </Column>
+
+      <Column fillWidth gap="m" horizontal="center" align="center" paddingTop="l">
+        <Heading variant="heading-strong-m" align="center">
+          Open to PhD programs and research roles
+        </Heading>
+        <Text
+          variant="body-default-m"
+          onBackground="neutral-weak"
+          align="center"
+          wrap="balance"
+          style={{ maxWidth: "680px" }}
+        >
+          I am interested in PhD opportunities and research or engineering roles abroad,
+          particularly on reliable agentic systems, verification, and human–AI collaboration. For a
+          full record of education and experience, see my academic CV.
+        </Text>
+        <Row gap="12" wrap horizontal="center" paddingTop="s">
+          <Button href="/academic" variant="secondary" prefixIcon="document">
+            Academic CV
+          </Button>
+          <Button href={`mailto:${email}`} variant="secondary">
+            Email me
+          </Button>
+        </Row>
       </Column>
     </Column>
   );

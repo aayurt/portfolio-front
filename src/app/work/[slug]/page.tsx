@@ -1,7 +1,12 @@
 import { RichText } from "@/components/RichText";
 import { ScrollToHash } from "@/components/ScrollToHash";
+import { AfnoPipeline } from "@/components/pipeline/AfnoPipeline";
+import { AstroPipeline } from "@/components/pipeline/AstroPipeline";
+import { EightEightFortyEightPipeline } from "@/components/pipeline/EightEightFortyEightPipeline";
 import { HermesPipeline } from "@/components/pipeline/HermesPipeline";
-import { baseURL, person, work } from "@/resources";
+import { NepsePipeline } from "@/components/pipeline/NepsePipeline";
+import { SyasyahPipeline } from "@/components/pipeline/SyasyahPipeline";
+import { about, baseURL, person, work } from "@/resources";
 import { getImageUrl, getProjectBySlug, getProjects, getTenantBySlug } from "@/utils/payload";
 import Link from "next/link";
 import {
@@ -88,13 +93,13 @@ export default async function Project({
         image={imageUrl || "/images/og/preview.png"}
         author={{
           name: tenant?.name || person.name,
-          url: `${baseURL}/cv`,
+          url: `${baseURL}${about.path}`,
           image: getImageUrl(tenant?.avatar) || `${baseURL}${person.avatar}`,
         }}
       />
       <Column maxWidth="s" gap="16" horizontal="center" align="center">
         <SmartLink href="/work">
-          <Text variant="label-strong-m">Work</Text>
+          <Text variant="label-strong-m">Projects</Text>
         </SmartLink>
         {project.timeframe && (
           <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
@@ -164,7 +169,7 @@ export default async function Project({
           )}
         </Row>
       )}
-      {/* Interactive pipeline walkthrough (Hermes) */}
+      {/* Illustrative interactive pipeline walkthroughs */}
       {project.slug === "hermes" && (
         <Column fillWidth gap="12" marginY="16">
           <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
@@ -189,6 +194,173 @@ export default async function Project({
             }}
           >
             <HermesPipeline />
+          </div>
+        </Column>
+      )}
+
+      {(project.slug === "afno-events" || project.slug === "afno") && (
+        <Column fillWidth gap="12" marginY="16">
+          <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
+            <Heading as="h2" variant="heading-strong-l">
+              Multi-Platform Ticketing &amp; Door Check-In Walkthrough
+            </Heading>
+            <Tag variant="brand" radius="m">
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
+            </Tag>
+          </Row>
+          <Text variant="body-default-m" onBackground="neutral-weak">
+            An illustrative walkthrough of the event lifecycle: Next.js 15 web discovery, the
+            Flutter mobile app, Stripe multi-tier checkout, QR tickets, organiser dashboards, and
+            the door scanner. The demo is schematic, not live event data.
+          </Text>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
+            <AfnoPipeline />
+          </div>
+        </Column>
+      )}
+
+      {project.slug === "syasyah-samaj" && (
+        <Column fillWidth gap="12" marginY="16">
+          <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
+            <Heading as="h2" variant="heading-strong-l">
+              Community Billing, 10 Ilaka Books &amp; Offline-First Accounting
+            </Heading>
+            <Tag variant="brand" radius="m">
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
+            </Tag>
+          </Row>
+          <Text variant="body-default-m" onBackground="neutral-weak">
+            An illustrative walkthrough of the ten Ilaka books, double-entry vouchers, IndexedDB
+            outbox sync, and multilingual accounting UI. The demo is schematic, not live community
+            records.
+          </Text>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
+            <SyasyahPipeline />
+          </div>
+        </Column>
+      )}
+
+      {project.slug === "astro-guru" && (
+        <Column fillWidth gap="12" marginY="16">
+          <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
+            <Heading as="h2" variant="heading-strong-l">
+              Vedic Ephemeris &amp; LLM Chart Reasoning
+            </Heading>
+            <Tag variant="brand" radius="m">
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
+            </Tag>
+          </Row>
+          <Text variant="body-default-m" onBackground="neutral-weak">
+            An illustrative walkthrough of the Vedic astrology app: sidereal chart calculations,
+            house mapping, and the LLM chart Q&amp;A flow. The sample Q&amp;A is not a real chart
+            reading, and this is a personal project, not astronomy research. Live web app:{" "}
+            <a
+              href="https://astro.ratosuryaonline.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--brand-on-background-strong, #a855f7)",
+                textDecoration: "underline",
+              }}
+            >
+              astro.ratosuryaonline.com
+            </a>
+          </Text>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
+            <AstroPipeline />
+          </div>
+        </Column>
+      )}
+
+      {project.slug === "nepse-analyser" && (
+        <Column fillWidth gap="12" marginY="16">
+          <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
+            <Heading as="h2" variant="heading-strong-l">
+              Nepse Pro Market Data &amp; AI Pipeline
+            </Heading>
+            <Tag variant="brand" radius="m">
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
+            </Tag>
+          </Row>
+          <Text variant="body-default-m" onBackground="neutral-weak">
+            An illustrative walkthrough of the market-data path: Python ingestion and two-minute
+            floor-sheet sync, PostgreSQL and Redis storage with WebSocket streaming, technical
+            analysis and Gemini-assisted signals, and the Next.js public site and React admin. This
+            is a schematic demo, not live market data; the project is educational and not investment
+            advice. Live platform:{" "}
+            <a
+              href="https://nepse.ratosuryaonline.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--brand-on-background-strong, #10b981)",
+                textDecoration: "underline",
+              }}
+            >
+              nepse.ratosuryaonline.com
+            </a>
+          </Text>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
+            <NepsePipeline />
+          </div>
+        </Column>
+      )}
+
+      {project.slug === "8848-ui" && (
+        <Column fillWidth gap="12" marginY="16">
+          <Row horizontal="between" vertical="center" fillWidth wrap gap="8">
+            <Heading as="h2" variant="heading-strong-l">
+              8848 UI — Mountain-Inspired Design System
+            </Heading>
+            <Tag variant="brand" radius="m">
+              <Text variant="label-strong-s">Illustrative walkthrough</Text>
+            </Tag>
+          </Row>
+          <Text variant="body-default-m" onBackground="neutral-weak">
+            An illustrative walkthrough of the open-source design system: OKLCH token groups (Color
+            / Elevation / Type / Radii), package details for all seven packages, a component
+            browser, and install commands. Source:{" "}
+            <a
+              href="https://github.com/aayurt/8848-ui"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#3b82f6", textDecoration: "underline" }}
+            >
+              github.com/aayurt/8848-ui
+            </a>
+          </Text>
+          <div
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid var(--neutral-border-weak, rgba(128,128,128,0.2))",
+            }}
+          >
+            <EightEightFortyEightPipeline />
           </div>
         </Column>
       )}
@@ -219,7 +391,7 @@ export default async function Project({
           >
             {project.metrics.map((metric) => (
               <Column key={metric.id} horizontal="center" gap="4" fillWidth>
-                <Heading as="p" variant="display-strong-m" align="center">
+                <Heading variant="display-strong-m" align="center">
                   {metric.value}
                 </Heading>
                 <Text variant="label-default-s" onBackground="neutral-weak" align="center">
@@ -280,7 +452,7 @@ export default async function Project({
         <Column fillWidth gap="24" horizontal="center" marginTop="48">
           <Line maxWidth="40" />
           <Heading as="h2" id="related-projects" variant="heading-strong-xl" marginBottom="8">
-            More work
+            More systems
           </Heading>
           <Text
             variant="body-default-s"
@@ -288,8 +460,8 @@ export default async function Project({
             marginBottom="16"
             align="center"
           >
-            Other selected case studies across ticketing, community accounting, market data, agent
-            tooling, and more.
+            Selected systems across ticketing, community accounting, market data, agent tooling, and
+            more.
           </Text>
           <Grid columns="2" s={{ columns: 1 }} fillWidth gap="20">
             {relatedProjects.map((item) => (
@@ -316,7 +488,7 @@ export default async function Project({
                         variant="label-default-xs"
                         style={{ fontFamily: "var(--font-mono, monospace)" }}
                       >
-                        CASE STUDY
+                        SYSTEM ARCHITECTURE
                       </Text>
                     </Tag>
                     {item.timeframe && (
@@ -344,7 +516,7 @@ export default async function Project({
                   )}
                   <Row vertical="center" gap="8" style={{ marginTop: "auto", paddingTop: "12px" }}>
                     <Text variant="label-strong-s" onBackground="neutral-strong">
-                      View case study →
+                      View Case Study →
                     </Text>
                   </Row>
                 </Column>

@@ -1,36 +1,5 @@
 @use "./breakpoints.scss" as breakpoints;
 
-.brand {
-    color: var(--neutral-on-background-strong);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-}
-
-.brand:hover {
-    color: var(--neutral-on-background-strong);
-    text-decoration: none;
-}
-
-.navWrap {
-    flex: none;
-}
-
-.sideStart,
-.sideEnd {
-    padding-left: 0.75rem;
-}
-
-@media (max-width: 360px) {
-    .pill {
-        padding: 2px;
-    }
-
-    .nav {
-        gap: 2px;
-    }
-}
-
 .mask {
     pointer-events: none;
     backdrop-filter: blur(0.5rem);
@@ -48,14 +17,5 @@
     .mask {
         transform: rotate(180deg);
         bottom: 0;
-    }
-
-    .sideStart,
-    .sideEnd {
-        padding-left: 0;
-    }
-
-    .brand {
-        display: none;
     }
 }

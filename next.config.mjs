@@ -33,16 +33,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/about",
-        destination: "/cv",
-        permanent: true,
-      },
-      {
-        source: "/academic",
-        destination: "/cv",
-        permanent: true,
-      },
-      {
         source: "/research/autonomy-in-the-clinic",
         destination: "/blog/autonomy-in-the-clinic-the-research-frontier-of-agentic-ai",
         permanent: true,

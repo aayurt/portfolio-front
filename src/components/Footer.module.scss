@@ -1,15 +1,5 @@
 @use "./breakpoints.scss" as breakpoints;
 
-.writing {
-    color: var(--neutral-on-background-strong);
-    font-size: var(--font-size-body-s);
-    text-decoration: none;
-}
-
-.writing:hover {
-    text-decoration: underline;
-}
-
 @media (max-width: breakpoints.$s) {
     .mobile {
         text-align: center;

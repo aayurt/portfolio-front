@@ -18,17 +18,18 @@ const baseURL: string = process.env.NEXT_PUBLIC_BASE_URL || "https://aayurtshres
 
 const routes: RoutesConfig = {
   "/": true,
+  "/about": true,
   "/work": true,
-  "/research": true,
-  "/cv": true,
   "/blog": true,
+  "/research": true,
+  "/academic": true,
   "/gallery": false,
   "/analytics": true,
 };
 
 const display: DisplayConfig = {
-  location: false,
-  time: false,
+  location: true,
+  time: true,
   themeSwitcher: true,
 };
 
