@@ -135,7 +135,7 @@ export default async function CVPage() {
   const avatarUrl = getImageUrl(tenant?.avatar) || person.avatar;
   const avatarImage = getImageUrl(tenant?.avatar) || `${baseURL}${person.avatar}`;
   const cvUrl = tenant?.cv ? getImageUrl(tenant.cv) : "";
-  const email = tenant?.contactInfo?.email || tenant?.email || person.email;
+  const email = tenant?.email || tenant?.contactInfo?.email || person.email;
   const githubUrl =
     tenant?.socialMedia?.github || social.find((item) => item.icon === "github")?.link || "";
   const linkedinUrl =
@@ -218,7 +218,6 @@ export default async function CVPage() {
                 size="m"
                 prefixIcon="document"
                 label="Download CV (PDF)"
-                aria-label="Download CV (PDF) (opens in a new tab)"
               />
             </div>
           ) : null}

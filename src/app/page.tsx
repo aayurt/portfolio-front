@@ -34,20 +34,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [data, posts, projects] = await Promise.all([getTenantBySlug(), getPosts(), getProjects()]);
+  const [data, posts, projects] = await Promise.all([
+    getTenantBySlug(),
+    getPosts(),
+    getProjects(),
+  ]);
 
   const name = data?.name || person.name;
   const email = data?.contactInfo?.email || data?.email || person.email;
-  const avatarUrl = getImageUrl(data?.avatar);
-  const avatar = avatarUrl || person.avatar;
-  // Once UI's Schema prepends baseURL to the main image, so pass a root-relative path.
-  const schemaImage = avatarUrl ? new URL(avatarUrl, baseURL).pathname : home.image;
+  const avatar = getImageUrl(data?.avatar) || person.avatar;
   const headline = data?.intro?.intro || home.headline;
   const supporting = data?.intro?.introDescription || home.subline;
-  const researchNotes = posts
-    .filter((post) => isResearchNote(post.slug))
-    .sort(byNewest)
-    .slice(0, 2);
+  const researchNotes = posts.filter((post) => isResearchNote(post.slug)).sort(byNewest).slice(0, 2);
   const pageTitle = `${name} — ${titleSuffix}`;
 
   return (
@@ -58,11 +56,11 @@ export default async function Home() {
         path="/"
         title={pageTitle}
         description={data?.intro?.introDescription || home.description}
-        image={schemaImage}
+        image={getImageUrl(data?.avatar) || `${baseURL}${home.image}`}
         author={{
           name,
           url: `${baseURL}/cv`,
-          image: avatarUrl || `${baseURL}${person.avatar}`,
+          image: avatar,
         }}
       />
 

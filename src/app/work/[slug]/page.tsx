@@ -75,8 +75,6 @@ export default async function Project({
   }
 
   const imageUrl = project.images?.[0] ? getImageUrl(project.images[0]) : null;
-  // Once UI's Schema prepends baseURL to the main image, so pass a root-relative path.
-  const schemaImage = imageUrl ? new URL(imageUrl, baseURL).pathname : "/images/og/preview.png";
   const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   return (
@@ -87,7 +85,7 @@ export default async function Project({
         path={`${work.path}/${project.slug}`}
         title={project.title}
         description={project.description || ""}
-        image={schemaImage}
+        image={imageUrl || "/images/og/preview.png"}
         author={{
           name: tenant?.name || person.name,
           url: `${baseURL}/cv`,
