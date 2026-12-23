@@ -18,7 +18,7 @@ contract is enforced.
 
 All CMS reads go through `NEXT_PUBLIC_API` with graceful degradation:
 fetch failure yields empty data, never a thrown render error. Search,
-track, publications, and password-gate routes follow the same rule.
+track, and password-gate routes follow the same rule.
 
 ## Consequences
 

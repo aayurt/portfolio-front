@@ -27,8 +27,6 @@ export type Person = {
   location: IANATimeZone;
   /** Languages spoken */
   languages?: string[];
-  /** Path to a downloadable resume/CV (e.g. /cv/Aayurt-Shrestha-CV.pdf) */
-  resume?: string;
 };
 
 /**
@@ -121,12 +119,6 @@ export interface Home extends BasePageConfig {
   image: `/images/${string}` | string;
   /** The headline of the home page */
   headline: React.ReactNode;
-  /** Featured badge, which appears above the headline */
-  featured: {
-    display: boolean;
-    title: React.ReactNode;
-    href: string;
-  };
   /** The sub text which appears below the headline */
   subline: React.ReactNode;
 }
@@ -271,19 +263,19 @@ export interface About extends BasePageConfig {
  * Blog page configuration.
  * @description Configuration for the Blog page, including metadata and navigation label.
  */
-export interface Blog extends BasePageConfig { }
+export interface Blog extends BasePageConfig {}
 
 /**
  * Publications page configuration.
  * @description Configuration for the Publications page, including metadata and navigation label.
  */
-export interface Publications extends BasePageConfig { }
+export interface Publications extends BasePageConfig {}
 
 /**
  * Work/projects page configuration.
  * @description Configuration for the Work/Projects page, including metadata and navigation label.
  */
-export interface Work extends BasePageConfig { }
+export interface Work extends BasePageConfig {}
 
 /**
  * Gallery page configuration.

@@ -41,6 +41,8 @@ rules any change must respect.
 - Only the Hermes case study has an interactive pipeline visual; other
   case studies use static content. There are no sidebar rails on Work or
   Writing, no search UI, no live clock, and no newsletter form.
+- A "Download CV (PDF)" button appears on `/cv` only when the tenant's CMS
+  `cv` media field is set; there is no static resume fallback.
 
 ## Layering
 
