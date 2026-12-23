@@ -2,7 +2,7 @@
 
 Public site at <https://aayurtshrestha.com.np>. Data comes from Payload
 (`portfolio-admin`); this app also serves its own `/api/*` routes
-(search, track, publications, password gate).
+(search, track, password gate).
 
 ## Servers
 

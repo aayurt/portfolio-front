@@ -1,7 +1,7 @@
 import { RichText } from "@/components/RichText";
 import { ScrollToHash } from "@/components/ScrollToHash";
 import { ShareSection } from "@/components/blog/ShareSection";
-import { about, baseURL, blog, person } from "@/resources";
+import { baseURL, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { getNoteKind, isResearchNote } from "@/utils/noteKind";
 import { getImageUrl, getPostBySlug, getPosts, getTenantBySlug } from "@/utils/payload";
@@ -72,8 +72,16 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
   }
 
   const imageUrl = post.heroImage ? getImageUrl(post.heroImage) : null;
+  const isResearch = isResearchNote(post.slug);
+  // Keep research notes and engineering write-ups in their own reading paths:
+  // the Writing archive and the Research page no longer mix the two.
   const otherPosts = recentPosts
-    .filter((p) => p.slug !== post.slug && p.slug !== "plesk-on-vps-setup")
+    .filter(
+      (p) =>
+        p.slug !== post.slug &&
+        p.slug !== "plesk-on-vps-setup" &&
+        isResearchNote(p.slug) === isResearch,
+    )
     .slice(0, 2);
 
   return (
@@ -92,17 +100,17 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             image={imageUrl || "/images/og/preview.png"}
             author={{
               name: tenant?.name || person.name,
-              url: `${baseURL}${about.path}`,
+              url: `${baseURL}/cv`,
               image: getImageUrl(tenant?.avatar) || `${baseURL}${person.avatar}`,
             }}
           />
           <Column maxWidth="s" gap="16" horizontal="center" align="center">
-            <SmartLink href="/blog">
-              <Text variant="label-strong-m">Blog</Text>
+            <SmartLink href={isResearch ? "/research" : "/blog"}>
+              <Text variant="label-strong-m">{isResearch ? "Research" : "Writing"}</Text>
             </SmartLink>
             <Text variant="label-default-s" onBackground="neutral-strong">
               {getNoteKind(post.slug)} · self-published
-              {isResearchNote(post.slug) ? " · not peer-reviewed" : ""}
+              {isResearch ? " · not peer-reviewed" : ""}
             </Text>
             <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
               {post.publishedAt && formatDate(post.publishedAt)}
@@ -152,9 +160,16 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
                 marginBottom="16"
                 align="center"
               >
-                More self-published notes on agent reliability, distributed systems, and applied AI.
+                {isResearch
+                  ? "More self-published notes on agent reliability, distributed systems, and applied AI."
+                  : "More self-published engineering write-ups on web, mobile, deployment, and applied AI."}
               </Text>
-              <Grid columns="2" s={{ columns: 1 }} fillWidth gap="16">
+              <Grid
+                columns={otherPosts.length === 1 ? "1" : "2"}
+                s={{ columns: 1 }}
+                fillWidth
+                gap="16"
+              >
                 {otherPosts.map((relatedPost) => (
                   <Link
                     key={relatedPost.slug}
@@ -215,7 +230,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
                         style={{ marginTop: "auto", paddingTop: "12px" }}
                       >
                         <Text variant="label-strong-s" onBackground="neutral-strong">
-                          Read note →
+                          {isResearch ? "Read note →" : "Read write-up →"}
                         </Text>
                       </Row>
                     </Column>

@@ -54,7 +54,10 @@ export const Footer = async ({ tenant }: { tenant: Tenant | null }) => {
             <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
           </Text>
         </Text>
-        <Row gap="16">
+        <Row gap="16" vertical="center">
+          <SmartLink href="/blog" className={styles.writing}>
+            Writing
+          </SmartLink>
           {socialLinks.map((item) => (
             <IconButton
               key={item.name}

@@ -1,19 +1,19 @@
-import React from "react";
-import { about, baseURL, person } from "@/resources";
-import { getImageUrl, getTenantBySlug } from "@/utils/payload";
-import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
-import { SystemsCatalog } from "@/components/work/SystemsCatalog";
-import { SolutionsRails } from "@/components/solutions/SolutionsRails";
+import { SelectedWork } from "@/components/work/SelectedWork";
+import { baseURL, person } from "@/resources";
+import { getImageUrl, getProjects, getTenantBySlug } from "@/utils/payload";
+import { Column, Meta, Schema } from "@once-ui-system/core";
+import type { Metadata } from "next";
+import styles from "./work.module.scss";
 
 const PAGE_DESCRIPTION =
-  "Selected systems and products: ticketing, community accounting, market data, agent tooling, and more.";
+  "Selected software projects and case studies across agent tooling, event ticketing, community accounting, market data, and open-source design systems.";
 const OG_IMAGE = "/images/og/preview.png";
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const tenant = await getTenantBySlug();
   const name = tenant?.name || person.name;
   return Meta.generate({
-    title: `Systems & Products Catalog – ${name}`,
+    title: `Work — ${name}`,
     description: PAGE_DESCRIPTION,
     baseURL: baseURL,
     image: OG_IMAGE,
@@ -22,82 +22,35 @@ export async function generateMetadata() {
 }
 
 export default async function Work() {
-  const tenant = await getTenantBySlug();
-
+  const [tenant, projects] = await Promise.all([getTenantBySlug(), getProjects()]);
   const name = tenant?.name || person.name;
+  const avatar = getImageUrl(tenant?.avatar) || `${baseURL}${person.avatar}`;
 
   return (
-    <Column fillWidth maxWidth="l" paddingY="24" horizontal="center">
+    <Column fillWidth maxWidth="l" paddingY="16" horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
-        path={"/work"}
-        title={`${name}'s Systems Catalog`}
+        path="/work"
+        title={`Selected work — ${name}`}
         description={PAGE_DESCRIPTION}
         image={OG_IMAGE}
         author={{
           name: name,
-          url: `${baseURL}${about.path}`,
-          image: getImageUrl(tenant?.avatar) || `${baseURL}${person.avatar}`,
+          url: `${baseURL}/cv`,
+          image: avatar,
         }}
       />
 
-      {/* Header */}
-      <Column fillWidth horizontal="center" gap="s" marginBottom="l">
-        <Text
-          variant="label-default-s"
-          onBackground="neutral-weak"
-          style={{
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            fontFamily: "var(--font-mono, monospace)",
-          }}
-          align="center"
-        >
-          Engineering Systems &amp; Products
-        </Text>
-        <Heading variant="display-strong-m" align="center">
-          Systems Catalog
-        </Heading>
-        <Text
-          variant="body-default-l"
-          onBackground="neutral-weak"
-          align="center"
-          style={{ maxWidth: "680px" }}
-          wrap="balance"
-        >
-          Selected systems and products: ticketing, community accounting, market data, agent
-          tooling, and more.
-        </Text>
-      </Column>
+      <div className={styles.page}>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Portfolio</p>
+          <h1 className={styles.title}>Selected work</h1>
+          <p className={styles.lede}>{PAGE_DESCRIPTION}</p>
+        </header>
 
-      {/* Filterable 2-Column Systems Catalog (Variant 10) */}
-      <SystemsCatalog />
-
-      {/* Engineering Solutions & Patterns Rails */}
-      <Column fillWidth gap="l" marginTop="48">
-        <Column fillWidth gap="s">
-          <Text
-            variant="label-default-s"
-            onBackground="neutral-weak"
-            style={{
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              fontFamily: "var(--font-mono, monospace)",
-            }}
-            align="center"
-          >
-            Architectural Blueprints
-          </Text>
-          <Heading variant="heading-strong-xl" align="center">
-            Engineering Solutions &amp; Patterns
-          </Heading>
-          <Text variant="body-default-m" onBackground="neutral-weak" align="center" wrap="balance">
-            Concrete problem-to-architecture patterns and reference implementations.
-          </Text>
-        </Column>
-        <SolutionsRails />
-      </Column>
+        <SelectedWork projects={projects} variant="work" />
+      </div>
     </Column>
   );
 }

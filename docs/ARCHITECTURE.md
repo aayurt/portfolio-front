@@ -2,7 +2,7 @@
 
 Public Next.js 16 site at https://aayurtshrestha.com.np. Data comes from
 Payload (`portfolio-admin`); this app also serves its own `/api/*` routes
-(search, tracking/export, and the password gate).
+(search API, tracking/export, and the password gate).
 
 Binding decisions live in `docs/adr/`; this document states the standing
 rules any change must respect.
@@ -24,11 +24,23 @@ rules any change must respect.
    `app → components → foundation`; `validate_architecture` fails on
    outward imports. Foundation (`lib/resources/utils/types`) never
    imports `app` or `components`.
-6. **Research notes are not publications.** `/research` and `/academic`
-   present self-published notes from Payload posts, not peer-reviewed
-   papers. The legacy `/publications` page, `Publications` component,
-   and `/api/publications` route were removed; the CMS
+6. **Research notes are not publications.** `/research` presents
+   self-published notes from Payload posts, not peer-reviewed papers.
+   `/cv` is the canonical CV. The legacy `/publications` page,
+   `Publications` component, and `/api/publications` route were removed;
+   `/about` and `/academic` redirect to `/cv`; the CMS
    `is_publication` field remains an internal content flag.
+
+## Public surface
+
+- Primary navigation is **Work · Research · CV · Email**. Home is the
+  single identity overview; there are no separate About or Academic pages.
+- Home and Work show the curated work selection. Research lists only the
+  two research notes; `/blog` is the footer-only Writing archive with the
+  five engineering write-ups. All post and case-study URLs remain live.
+- Only the Hermes case study has an interactive pipeline visual; other
+  case studies use static content. There are no sidebar rails on Work or
+  Writing, no search UI, no live clock, and no newsletter form.
 
 ## Layering
 

@@ -1,0 +1,215 @@
+/* Home — a short introduction, selected work, research notes, and contact. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.75rem, 5vw, 4rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.portraitWrap {
+  width: 100%;
+  max-width: 200px;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--neutral-border-weak);
+  border-radius: 50%;
+  background: var(--neutral-background-weak);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neutral-on-background-medium);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1px;
+  background: var(--brand-on-background-medium);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.4rem, 1.85rem + 2.3vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--neutral-on-background-strong);
+}
+
+.lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--neutral-on-background-medium);
+  text-wrap: pretty;
+}
+
+.availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.15rem 0 0;
+  max-width: 60ch;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--neutral-on-background-strong);
+}
+
+.statusDot {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.47em;
+  border-radius: 50%;
+  background: var(--success-solid-strong);
+  box-shadow: 0 0 0 3px var(--success-alpha-weak);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--neutral-border-weak);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--neutral-on-background-strong);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.contactText {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--neutral-on-background-medium);
+}
+
+.emailLink {
+  max-width: 100%;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--neutral-on-background-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--neutral-border-medium);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.18s ease,
+    text-decoration-color 0.18s ease;
+}
+
+.emailLink:hover {
+  color: var(--brand-on-background-medium);
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .portraitWrap {
+    max-width: 108px;
+  }
+
+  .heroCopy {
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .section {
+    gap: 1.15rem;
+  }
+
+  .sectionHeader {
+    padding-bottom: 0.7rem;
+  }
+
+  .actions {
+    gap: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emailLink {
+    transition: none;
+  }
+}

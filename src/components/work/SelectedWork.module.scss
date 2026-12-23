@@ -1,0 +1,575 @@
+/* Selected work — shared card grid for the Work index and Home. */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  height: 100%;
+  min-width: 0;
+  padding: 1.3rem 1.35rem 1.1rem;
+  border: 1px solid var(--neutral-border-weak);
+  border-radius: var(--radius-l, 1rem);
+  background: var(--neutral-background-weak);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--neutral-border-medium);
+  background: var(--neutral-background-medium);
+  transform: translateY(-2px);
+}
+
+.card:focus-within {
+  border-color: var(--neutral-border-medium);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-height: 1.2rem;
+}
+
+.cardMeta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  margin-left: auto;
+}
+
+.index {
+  flex: none;
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-on-background-medium);
+}
+
+.role {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--neutral-on-background-medium);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--neutral-alpha-weak);
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-on-background-medium);
+  white-space: nowrap;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cardHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.kind {
+  margin: 0;
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-on-background-medium);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.3rem, 1.22rem + 0.35vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--neutral-on-background-strong);
+}
+
+.summary {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--neutral-on-background-medium);
+  overflow-wrap: anywhere;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--neutral-border-weak);
+}
+
+.caseLink,
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-label, var(--font-heading, sans-serif)), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--neutral-on-background-strong);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.caseLink svg,
+.actionLink svg {
+  flex: none;
+  font-size: 0.95rem;
+  transition: transform 0.18s ease;
+}
+
+.caseLink:hover,
+.actionLink:hover {
+  color: var(--brand-on-background-medium);
+}
+
+.caseLink:hover svg,
+.actionLink:hover svg {
+  transform: translateX(2px);
+}
+
+/* Hovering anywhere on the card or row highlights its case-study link. */
+.card:hover .caseLink,
+.moreItem:hover .caseLink {
+  color: var(--brand-on-background-medium);
+}
+
+.card:hover .caseLink svg,
+.moreItem:hover .caseLink svg {
+  transform: translateX(2px);
+}
+
+/* Stretch the case-study link across its card or row. */
+.caseLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-l, 1rem);
+}
+
+.caseLink:focus-visible {
+  outline: none;
+}
+
+.caseLink:focus-visible::after {
+  outline: 2px solid var(--brand-on-background-medium);
+  outline-offset: 2px;
+}
+
+.actionLink:focus-visible {
+  outline: 2px solid var(--brand-on-background-medium);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.externalActions {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+}
+
+.externalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-label, var(--font-heading, sans-serif)), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--neutral-on-background-medium);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.externalLink svg {
+  flex: none;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.externalLink:hover {
+  color: var(--brand-on-background-medium);
+}
+
+.externalLink:focus-visible {
+  outline: 2px solid var(--brand-on-background-medium);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wide 8848 UI card (Work variant, 3-up only)                               */
+/* -------------------------------------------------------------------------- */
+
+.cardWide {
+  grid-column: 1 / -1;
+  padding: 1.35rem 1.5rem 1.15rem;
+}
+
+.cardWide .cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 0.75rem 2rem;
+  align-items: start;
+}
+
+/* Below 3-up the row would otherwise leave an empty cell beside Syasyah. */
+@media (max-width: 1024px) {
+  .cardWide {
+    grid-column: auto;
+    padding: 1.3rem 1.35rem 1.1rem;
+  }
+
+  .cardWide .cardBody {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Home variant — compact 8848 UI open-source strip                          */
+/* -------------------------------------------------------------------------- */
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--neutral-border-weak);
+  border-radius: var(--radius-l, 1rem);
+  background: var(--neutral-background-weak);
+}
+
+.stripMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.stripHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+}
+
+.stripName {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--neutral-on-background-strong);
+}
+
+.stripKind {
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-on-background-medium);
+}
+
+.stripSummary {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--neutral-on-background-medium);
+  overflow-wrap: anywhere;
+}
+
+.stripActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  flex: 0 0 auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  More work (Work variant)                                                  */
+/* -------------------------------------------------------------------------- */
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.moreHead {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.moreHead::after {
+  content: "";
+  flex: 1 1 2rem;
+  height: 1px;
+  background: var(--neutral-border-weak);
+}
+
+.moreTitle {
+  margin: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--neutral-on-background-strong);
+}
+
+.moreList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--neutral-border-weak);
+}
+
+.moreItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 1.05rem 0.5rem;
+  border-bottom: 1px solid var(--neutral-border-weak);
+  transition: background-color 0.18s ease;
+}
+
+.moreItem:hover {
+  background: var(--neutral-background-weak);
+}
+
+.moreLeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+
+.moreIndex {
+  flex: none;
+  padding-top: 0.15rem;
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-on-background-medium);
+}
+
+.moreBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.moreKind {
+  margin: 0;
+  font-family: var(--font-code, ui-monospace), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-on-background-medium);
+  overflow-wrap: anywhere;
+}
+
+.moreHeading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+}
+
+.moreName {
+  margin: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--neutral-on-background-strong);
+}
+
+.moreSummary {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--neutral-on-background-medium);
+  overflow-wrap: anywhere;
+}
+
+.disclaimer {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--neutral-on-background-medium);
+}
+
+.moreActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  flex: 0 0 auto;
+}
+
+.moreItem .caseLink::after {
+  border-radius: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsive                                                                */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 1.15rem 1.15rem 1rem;
+  }
+
+  .strip {
+    padding: 0.9rem 1rem;
+  }
+
+  .stripSummary {
+    -webkit-line-clamp: 2;
+  }
+
+  .moreSummary {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .cardFooter {
+    align-items: flex-start;
+  }
+
+  .moreIndex {
+    display: none;
+  }
+
+  .moreLeading {
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .moreItem,
+  .caseLink,
+  .actionLink,
+  .externalLink,
+  .caseLink svg,
+  .actionLink svg {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .caseLink:hover svg,
+  .actionLink:hover svg,
+  .card:hover .caseLink svg,
+  .moreItem:hover .caseLink svg {
+    transform: none;
+  }
+}
