@@ -96,7 +96,7 @@ const NodeRenderer: React.FC<{ node: LexicalNode }> = ({ node }) => {
   if (node.type === "paragraph") {
     return (
       <Text
-        style={{ lineHeight: "175%" }}
+        style={{ lineHeight: "175%", overflowWrap: "anywhere" }}
         variant="body-default-m"
         onBackground="neutral-medium"
         marginTop="8"
@@ -127,7 +127,11 @@ const NodeRenderer: React.FC<{ node: LexicalNode }> = ({ node }) => {
 
   if (node.type === "listitem") {
     return (
-      <ListItem marginTop="4" marginBottom="8" style={{ lineHeight: "175%" }}>
+      <ListItem
+        marginTop="4"
+        marginBottom="8"
+        style={{ lineHeight: "175%", overflowWrap: "anywhere" }}
+      >
         {renderChildren(node.children)}
       </ListItem>
     );
@@ -158,6 +162,7 @@ const NodeRenderer: React.FC<{ node: LexicalNode }> = ({ node }) => {
         variant="body-default-l"
         style={{
           lineHeight: "175%",
+          overflowWrap: "anywhere",
           borderLeft: "3px solid currentColor",
           paddingLeft: "16px",
           opacity: 0.85,
@@ -181,7 +186,7 @@ const NodeRenderer: React.FC<{ node: LexicalNode }> = ({ node }) => {
       <CodeBlock
         marginTop="8"
         marginBottom="16"
-        codes={[{ code, language: "text", label: "Code" }]}
+        codes={[{ code, language: "bash", label: "Code" }]}
         copyButton
       />
     );
